@@ -1,0 +1,25 @@
+﻿Q: 세 문서 중 GOVERN 기능을 정의한 프레임워크는 어떤 것들이야?
+exit: 0
+seconds: 86.9
+
+Reviewing the query.
+**GOVERN 기능을 프레임워크의 핵심 기능으로 정의한 문서는 NIST AI RMF 1.0과 NIST CSF 2.0 두 가지입니다.**
+
+- **NIST AI RMF 1.0** (NIST.AI.100-1): GOVERN, MAP, MEASURE, MANAGE 4개 핵심 기능 중 하나로 GOVERN을 정의하며, 다른 세 기능 전반에 걸쳐 횡단(cross-cutting)적으로 적용되는 거버넌스 기능입니다 [1].
+- **NIST CSF 2.0** (NIST.CSWP.29): GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, RECOVER 6개 핵심 기능 중 하나로 GOVERN을 정의하며, 휠 구조의 중앙에서 나머지 5개 기능의 구현 방식을 안내하는 역할입니다 [2].
+- **NIST SP 800-207** (Zero Trust Architecture): 제로 트러스트 아키텍처 원칙과 구성 요소를 다루며, GOVERN 기능을 정의하지 않습니다.
+1. NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   location: lines 484-530, pages 27-28, section "5.1 Govern"
+   location: lines 448-466, page 26, section "5. AI RMF Core"
+   location: lines 144-150, page 8, section "Executive Summary"
+   location: lines 428-434, pages 25-26, section "5. AI RMF Core"
+   NIST AI RMF 1.0** (NIST.AI.100-1): GOVERN, MAP, MEASURE, MANAGE 4개 핵심 기능 중 하나로 GOVERN을 정의하며, 다른 세 기능 전반에 걸쳐 횡단(cross-cutting)적으로 적용되는 거버넌스 기능입니다
+2. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 125-131, page 8, section "2. Introduction to the CSF Core"
+   location: lines 157-161, page 10, section "2. Introduction to the CSF Core"
+   location: lines 340-346, page 21, section "Appendix A. CSF Core"
+   location: lines 153-155, page 9, section "2. Introduction to the CSF Core"
+   NIST CSF 2.0** (NIST.CSWP.29): GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, RECOVER 6개 핵심 기능 중 하나로 GOVERN을 정의하며, 휠 구조의 중앙에서 나머지 5개 기능의 구현 방식을 안내하는 역할입니다
+

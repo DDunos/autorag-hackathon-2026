@@ -1,0 +1,143 @@
+﻿Q: NIST SP 800-207이 제시하는 제로 트러스트의 기본 원칙(tenet)은 몇 개야?
+exit: 0
+seconds: 87.1
+
+Reviewing the query.
+fast answer (still verifying):
+**NIST SP 800-207은 제로 트러스트의 기본 원칙(tenet)을 총 7개로 제시합니다.**
+
+- 문서 2장 "Zero Trust Basics"의 2.1절 "Tenets of Zero Trust"에서 이 원칙들을 나열하고 있으며, 각 원칙은 ZTA 설계와 배포 시 지켜야 할 이상적 목표로 설명됩니다 [1].
+- 1번 원칙: 모든 데이터 원본과 컴퓨팅 서비스는 리소스로 간주된다 (All data sources and computing services are considered resources) [1].
+- 2번 원칙: 네트워크 위치와 관계없이 모든 통신은 보호된다 (All communication is secured regardless of network location) — 사내 네트워크에located라는 이유만으로 신뢰를 부여해서는 안 됩니다 [1].
+- 나머지 5개 원칙은 같은 절에 계속 이어집니다: 리소스 접근 시 모든 신호(아이덴티티, 애플리케이션/서비스, 행동 특성, 네트워크 위치)를 평가해 동적으로 접근 권한을 결정; 여러 리소스에 대한 접근 권한은 개별적으로 할당; 계속 인증·인가 후 리소스 접근을 허용; 장비/자원 상태에 따라 접근 권한을 동적으로 변경·수정; 그리고 사용/자산을 사용 및 소유 시점에 가능한 한 최소한의 권한으로만 요구합니다.
+
+세부 항목별 정확한 표현이 필요하면 문서를 더 깊이 확인해 드릴 수 있습니다.
+1. NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   location: lines 349-352, page 15, section "2 Zero Trust Basics"
+   location: lines 341-347, pages 14-15, section "2 Zero Trust Basics"
+   문서 2장 "Zero Trust Basics"의 2.1절 "Tenets of Zero Trust"에서 이 원칙들을 나열하고 있으며, 각 원칙은 ZTA 설계와 배포 시 지켜야 할 이상적 목표로 설명됩니다
+1
+1차
+1차 답변
+1차 답변의
+1차 답변의 ten
+1차 답변의 tenet
+1차 답변의 tenet 개
+1차 답변의 tenet 개수와
+1차 답변의 tenet 개수와 내용
+1차 답변의 tenet 개수와 내용 검증
+나
+나머
+나머지
+나머지 ten
+나머지 tenet
+나머지 tenet 요약
+나머지 tenet 요약의
+나머지 tenet 요약의 오류
+나머지 tenet 요약의 오류 수정
+The search run for "NIST SP 800-207이 제시하는 제로 트러스트의 기본 원칙(tenet)은 몇 개야?" ended without a final answer: the agent stopped before writing one, so no curated answer is available within the configured search range.
+
+The model request failed: 530 <!DOCTYPE html>
+
+
+
+ <html class="no-js" lang="en-US"> 
+<head>
+<title>Cloudflare Tunnel error | amount-mutual-midi-bronze.trycloudflare.com | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+
+
+<script>
+(function(){if(document.addEventListener&&window.XMLHttpRequest&&JSON&&JSON.stringify){var e=function(a){var c=document.getElementById("error-feedback-survey"),d=document.getElementById("error-feedback-success"),b=new XMLHttpRequest;a={event:"feedback clicked",properties:{errorCode:1033,helpful:a,version:1}};b.open("POST","https://sparrow.cloudflare.com/api/v1/event");b.setRequestHeader("Content-Type","application/json");b.setRequestHeader("Sparrow-Source-Key","c771f0e4b54944bebf4261d44bd79a1e");
+b.send(JSON.stringify(a));c.classList.add("feedback-hidden");d.classList.remove("feedback-hidden")};document.addEventListener("DOMContentLoaded",function(){var a=document.getElementById("error-feedback"),c=document.getElementById("feedback-button-yes"),d=document.getElementById("feedback-button-no");"classList"in a&&(a.classList.remove("feedback-hidden"),c.addEventListener("click",function(){e(!0)}),d.addEventListener("click",function(){e(!1)}))})}})();
+</script>
+
+<script defer src="https://performance.radar.cloudflare.com/beacon.js"></script>
+</head>
+<body>
+  <div id="cf-wrapper">
+    <div class="cf-alert cf-alert-error cf-cookie-error hidden" id="cookie-alert" data-translate="enable_cookies">Please enable cookies.</div>
+    <div id="cf-error-details" class="p-0">
+      <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-15 antialiased">
+         <h1 class="inline-block md:block mr-2 md:mb-2 font-light text-60 md:text-3xl text-black-dark leading-tight">
+           <span data-translate="error">Error</span>
+           <span>1033</span>
+         </h1>
+         <span class="inline-block md:block heading-ray-id font-mono text-15 lg:text-sm lg:leading-relaxed">Ray ID: a65eb91878eaa76e-SIN &bull;</span>
+         <span class="inline-block md:block heading-ray-id font-mono text-15 lg:text-sm lg:leading-relaxed">2026-12-06 22:28:19 UTC</span>
+        <h2 class="text-gray-600 leading-1.3 text-3xl lg:text-2xl font-light">Cloudflare Tunnel error</h2>
+      </header>
+
+      <section class="w-240 lg:w-full mx-auto mb-8 lg:px-8">
+          <div id="what-happened-section" class="w-1/2 md:w-full">
+            <h2 class="text-3xl leading-tight font-normal mb-4 text-black-dark antialiased" data-translate="what_happened">What happened?</h2>
+            <p>You've requested a page on a website (amount-mutual-midi-bronze.trycloudflare.com) that is on the <a href="https://www.cloudflare.com/5xx-error-landing/" target="_blank">Cloudflare</a> network. The host (amount-mutual-midi-bronze.trycloudflare.com) is configured as a Cloudflare Tunnel, and Cloudflare is currently unable to resolve it.
+            
+          </div>
+
+          
+          <div id="resolution-copy-section" class="w-1/2 mt-6 text-15 leading-normal">
+            <h2 class="text-3xl leading-tight font-normal mb-4 text-black-dark antialiased" data-translate="what_can_i_do">What can I do?</h2>
+            <p><strong>If you are a visitor of this website:</strong><br />Please try again in a few minutes.</p><p><strong>If you are the owner of this website:</strong><br />Ensure that cloudflared is running and can reach the network. You may wish to enable <a rel="noopener noreferrer" href="https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/routing-to-tunnel/lb/">load balancing</a> for your tunnel.</p>
+          </div>
+          
+      </section>
+
+      <div class="feedback-hidden py-8 text-center" id="error-feedback">
+    <div id="error-feedback-survey" class="footer-line-wrapper">
+        Was this page helpful?
+        <button class="border border-solid bg-white cf-button cursor-pointer ml-4 px-4 py-2 rounded" id="feedback-button-yes" type="button">Yes</button>
+        <button class="border border-solid bg-white cf-button cursor-pointer ml-4 px-4 py-2 rounded" id="feedback-button-no" type="button">No</button>
+    </div>
+    <div class="feedback-success feedback-hidden" id="error-feedback-success">
+        Thank you for your feedback!
+    </div>
+</div>
+
+
+      <div class="cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300">
+  <p class="text-13">
+  <span class="cf-footer-item sm:block sm:mb-1">Cloudflare Ray ID: <strong class="font-semibold">a65eb91878eaa76e-SIN</strong></span>
+    <span class="cf-footer-separator sm:hidden">&bull;</span>
+    <span id="cf-footer-item-ip" class="cf-footer-item hidden sm:block sm:mb-1">
+      Your IP:
+      <button type="button" id="cf-footer-ip-reveal" class="cf-footer-ip-reveal-btn">Click to reveal</button>
+      <span class="hidden" id="cf-footer-ip">49.246.43.140</span>
+      <span class="cf-footer-separator sm:hidden">&bull;</span>
+    </span>
+    <span class="cf-footer-item sm:block sm:mb-1"><span>Performance &amp; security by</span> <a rel="noopener noreferrer" href="https://www.cloudflare.com/5xx-error-landing" id="brand_link" target="_blank">Cloudflare</a></span>
+    
+  </p>
+  <script>(function(){function d(){var b=a.getElementById("cf-footer-item-ip"),c=a.getElementById("cf-footer-ip-reveal");b&&"classList"in b&&(b.classList.remove("hidden"),c.addEventListener("click",function(){c.classList.add("hidden");a.getElementById("cf-footer-ip").classList.remove("hidden")}))}var a=document;document.addEventListener&&a.addEventListener("DOMContentLoaded",d)})();</script>
+</div>
+
+
+    </div>
+  </div>
+
+  <script>
+  window._cf_translation = {};
+  
+  
+</script>
+
+</body>
+</html>
+
+The agent's last note before stopping: "**NIST SP 800-207은 제로 트러스트의 기본 원칙(tenet)을 총 7개로 제시합니다.**
+
+- 문서 2장 "Zero Trust Basics"의 2.1절 "Tenets of Zero Trust"에서 이 원칙들을 나열하고 있으며, 각 원칙은 ZTA 설계와 배포 시 지켜야 할 이상적 목표로 설명됩니다 [e5][e7].
+- 1번 원칙: 모든 데이터 원본과 컴퓨팅 서비스는 리소스로 간주된다 (All data sources and computing services are considered resources) [e5].
+- 2번 원칙: 네트워크 위치와 관계없이 모든 통신은 보호된다 (All communication is secured regardless of network location) — 사내 네트워크에located라는 이유만으로 신뢰를 부여해서는 안 됩니다 [e5].
+- 나머지 5개 원칙은 같은 절에 계속 이어집니다: 리소스 접근 시 모든 신호(아이덴티티, 애플리케이션/서비…"
+
+Next steps: fix the model provider error above (rate limit, quota, credentials, or model id) and retry the same query.
+
+No retrieval candidates were gathered before the run ended.
+

@@ -1,0 +1,24 @@
+﻿Q: AI RMF Core를 구성하는 기능 4가지는 뭐야?
+exit: 0
+seconds: 86.5
+
+Reviewing the query.
+**AI RMF Core를 구성하는 4가지 기능(Function)은 GOVERN, MAP, MEASURE, MANAGE입니다.**
+
+- **GOVERN**: 조직 내에 AI 리스크 관리 문화를 구축·시행하고, 시스템이 초래할 수 있는 리스크를 예측·식별·관리하는 프로세스와 조직 체계를 수립하는 **교차(cross-cutting) 기능**으로, 나머지 세 기능 전반에 걸쳐 관통한다. [1]
+- **MAP**: AI 시스템의 리스크를 파악·정의하기 위해 문맥과 영향을 매핑하는 기능이다. [1]
+- **MEASURE**: 매핑된 리스크를 측정·평가·분석하는 기능이다. [1]
+- **MANAGE**: 식별·측정된 리스크를 처리·모니터링하고, 대응·복구·통신 계획을 포함해 지속 개선하는 기능이다. [1]
+
+네 기능은 순차적 체크리스트가 아니라 AI 수명주기 전반에서 반복적·교차 참조적으로 적용되며, GOVERN은 모든 단계에 걸쳐 적용되고 MAP·MEASURE·MANAGE는 특정 시스템·수명주기 단계에 집중된다. [1]
+1. NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   location: lines 412-426, pages 24-25, section "4. Effectiveness of the AI RMF"
+   location: lines 428-434, pages 25-26, section "5. AI RMF Core"
+   location: lines 448-466, page 26, section "5. AI RMF Core"
+   location: lines 144-150, page 8, section "Executive Summary"
+   location: lines 40-55, page 4, section "Table of Contents"
+   location: lines 831-848, page 38, section "5.4 Manage"
+   location: lines 436-446, page 26, section "5. AI RMF Core"
+   GOVERN**: 조직 내에 AI 리스크 관리 문화를 구축·시행하고, 시스템이 초래할 수 있는 리스크를 예측·식별·관리하는 프로세스와 조직 체계를 수립하는 **교차(cross-cutting) 기능**으로, 나머지 세 기능 전반에 걸쳐 관통한다.
+

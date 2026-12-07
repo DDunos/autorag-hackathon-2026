@@ -1,0 +1,135 @@
+﻿Q: NIST CSF 2.0 인증을 받는 데 드는 비용은 얼마야?
+exit: 0
+seconds: 133.8
+
+Reviewing the query.
+fast answer (still verifying):
+**"NIST CSF 인증"은 존재하지 않습니다 — NIST는 CSF 2.0을 자발적 권고안으로만 발행하며, 인증서나 공식 인증 비용을 받지 않습니다** [1][2][3].
+
+다만 CSF 2.0 **도입(implementation)** 비용은 조직 규모에 따라 대략 다음과 같습니다(第三方 컨설팅·-assessment 기준 추정치):
+
+| 규모 | 갭 어세스먼트 | 첫해 총 비용(참고) |
+| --- | --- | --- |
+| 소기업 (자체 평가) | $2,000–$5,000 | **$5,000–$20,000** |
+| 중견기업 | $15,000–$50,000 | **$50,000–$200,000** |
+| 대기업 | $50,000–$150,000 | **$200,000–$500,000+** |
+
+- NIST 공식 문서(CSF 2.0, SP 800-53 등)는 **무료 배포**이며, 비용은 모두 구현·평가·노무에 발생합니다 [4][2].
+- 벤더가 말하는 "CSF 인증"은 해당 업체의 자체 어테스테이션/준비도 프로그램인 경우가 많아, 무엇을, 누가 검증하는지 확인하는 것이 중요합니다 [1].
+- 참고: CSF 기반 **갭/성숙도 평가**만单独的로 진행할 경우 약 **$5,000–$20,000** 수준으로 추정됩니다 [5].
+- "인증서"가 실제로 필요한 상황(예: 고객·계약 요구)이라면 실제发证 주체는 HITRUST(CSF 인증, $35,000~$750,000+) 등 별도 기관입니다 [1][6].
+
+정리하면: **인증 비용은 "없음"(인증 제도 자체가 없음)**, 도입 투자금은 조직 규모에 따라 **$5K(소형 자체평가)~$500K+(대형 기업)** 사이에서 결정됩니다.
+1. faq
+   source: https://csfcompliance.com/faq
+   "NIST CSF 인증"은 존재하지 않습니다 — NIST는 CSF 2.0을 자발적 권고안으로만 발행하며, 인증서나 공식 인증 비용을 받지 않습니다**
+2. cost-guide
+   source: https://nistframework.com/cost-guide
+   "NIST CSF 인증"은 존재하지 않습니다 — NIST는 CSF 2.0을 자발적 권고안으로만 발행하며, 인증서나 공식 인증 비용을 받지 않습니다**
+3. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 1-9, pages 1-2, section "The NIST Cybersecurity Framework (CSF) 2.0"
+   "NIST CSF 인증"은 존재하지 않습니다 — NIST는 CSF 2.0을 자발적 권고안으로만 발행하며, 인증서나 공식 인증 비용을 받지 않습니다**
+4. nist-csf-cost
+   source: https://complyguide.co/learn/nist-csf/nist-csf-cost
+   NIST 공식 문서(CSF 2.0, SP 800-53 등)는 **무료 배포**이며, 비용은 모두 구현·평가·노무에 발생합니다
+5. cybersecurity-risk-assessment-cost
+   source: https://securitybudget.com/blog/cybersecurity-risk-assessment-cost
+   참고: CSF 기반 **갭/성숙도 평가**만单独的로 진행할 경우 약 **$5,000–$20,000** 수준으로 추정됩니다
+6. hitrust-csf-certification-cost-e1-i1-r2-2026
+   source: https://cipherssecurity.com/hitrust-csf-certification-cost-e1-i1-r2-2026/
+   "인증서"가 실제로 필요한 상황(예: 고객·계약 요구)이라면 실제发证 주체는 HITRUST(CSF 인증, $35,000~$750,000+) 등 별도 기관입니다
+N
+NIST
+NIST 공식
+NIST 공식 페이지
+NIST 공식 페이지에서
+NIST 공식 페이지에서 CS
+NIST 공식 페이지에서 CSF
+NIST 공식 페이지에서 CSF가
+NIST 공식 페이지에서 CSF가 자
+NIST 공식 페이지에서 CSF가 자발
+NIST 공식 페이지에서 CSF가 자발적
+NIST 공식 페이지에서 CSF가 자발적 권
+NIST 공식 페이지에서 CSF가 자발적 권고
+NIST 공식 페이지에서 CSF가 자발적 권고안
+NIST 공식 페이지에서 CSF가 자발적 권고안인지
+NIST 공식 페이지에서 CSF가 자발적 권고안인지(
+NIST 공식 페이지에서 CSF가 자발적 권고안인지(인증
+NIST 공식 페이지에서 CSF가 자발적 권고안인지(인증 여부
+NIST 공식 페이지에서 CSF가 자발적 권고안인지(인증 여부)
+NIST 공식 페이지에서 CSF가 자발적 권고안인지(인증 여부) 확인
+비용
+비용 표
+비용 표(
+비용 표(규모
+비용 표(규모별
+비용 표(규모별 갭
+비용 표(규모별 갭 어
+비용 표(규모별 갭 어세스
+비용 표(규모별 갭 어세스먼트
+비용 표(규모별 갭 어세스먼트/
+비용 표(규모별 갭 어세스먼트/첫
+비용 표(규모별 갭 어세스먼트/첫해
+비용 표(규모별 갭 어세스먼트/첫해 총
+비용 표(규모별 갭 어세스먼트/첫해 총비용
+비용 표(규모별 갭 어세스먼트/첫해 총비용)
+비용 표(규모별 갭 어세스먼트/첫해 총비용) 수
+비용 표(규모별 갭 어세스먼트/첫해 총비용) 수치를
+비용 표(규모별 갭 어세스먼트/첫해 총비용) 수치를 1
+비용 표(규모별 갭 어세스먼트/첫해 총비용) 수치를 1차
+비용 표(규모별 갭 어세스먼트/첫해 총비용) 수치를 1차 출처
+비용 표(규모별 갭 어세스먼트/첫해 총비용) 수치를 1차 출처에서
+비용 표(규모별 갭 어세스먼트/첫해 총비용) 수치를 1차 출처에서 재
+비용 표(규모별 갭 어세스먼트/첫해 총비용) 수치를 1차 출처에서 재확인
+N
+NIST
+NIST 공식
+NIST 공식 페이지
+NIST 공식 페이지에서
+NIST 공식 페이지에서 CS
+NIST 공식 페이지에서 CSF
+NIST 공식 페이지에서 CSF가
+NIST 공식 페이지에서 CSF가 자
+NIST 공식 페이지에서 CSF가 자발
+NIST 공식 페이지에서 CSF가 자발적
+NIST 공식 페이지에서 CSF가 자발적·
+NIST 공식 페이지에서 CSF가 자발적·비
+NIST 공식 페이지에서 CSF가 자발적·비인증
+NIST 공식 페이지에서 CSF가 자발적·비인증 프레임
+NIST 공식 페이지에서 CSF가 자발적·비인증 프레임워크
+NIST 공식 페이지에서 CSF가 자발적·비인증 프레임워크인지
+NIST 공식 페이지에서 CSF가 자발적·비인증 프레임워크인지 재
+NIST 공식 페이지에서 CSF가 자발적·비인증 프레임워크인지 재확인
+N
+NIST
+NIST 공식
+NIST 공식 문서
+NIST 공식 문서에서
+NIST 공식 문서에서 CS
+NIST 공식 문서에서 CSF
+NIST 공식 문서에서 CSF 인증
+NIST 공식 문서에서 CSF 인증 제
+NIST 공식 문서에서 CSF 인증 제도가
+NIST 공식 문서에서 CSF 인증 제도가 없는
+NIST 공식 문서에서 CSF 인증 제도가 없는지
+NIST 공식 문서에서 CSF 인증 제도가 없는지 확인
+The search run for "NIST CSF 2.0 인증을 받는 데 드는 비용은 얼마야?" ended without a final answer: the agent stopped before writing one, so no curated answer is available within the configured search range.
+
+The agent's last note before stopping: "**"NIST CSF 인증"은 존재하지 않습니다 — NIST는 CSF 2.0을 자발적 권고안으로만 발행하며, 인증서나 공식 인증 비용을 받지 않습니다** [e11][e15][e3].
+
+다만 CSF 2.0 **도입(implementation)** 비용은 조직 규모에 따라 대략 다음과 같습니다(第三方 컨설팅·-assessment 기준 추정치):
+
+| 규모 | 갭 어세스먼트 | 첫해 총 비용(참고) |
+| --- | --- | --- |
+| 소기업 (자체 평가) | $2,000–$5,000 | **$5,000–$20,000** |
+| 중견기업 | $15,000–$50,000 | **$50,000–$200,000** |
+| 대기업 | $50,000–$150,000 | **$200,000–$500,000+** |
+
+- NIST 공식 문서(CSF 2.0, SP 800-53 등)는 **무료 배포**이며, 비용은 모두 구현·평가·노무에 발생합니다 [e14][e15].
+- 벤더가 말하는 "CSF 인…"
+
+Next steps: broaden the configured searchPaths, connect additional datasources via the datasources configuration, or retry with a narrower or different query.
+
+No retrieval candidates were gathered before the run ended.
+

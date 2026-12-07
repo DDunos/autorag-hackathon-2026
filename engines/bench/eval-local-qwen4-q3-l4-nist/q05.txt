@@ -1,0 +1,14 @@
+﻿Q: NIST CSF 2.0의 Tier 4단계 이름을 순서대로 알려줘.
+exit: 0
+seconds: 51.6
+
+Reviewing the query.
+NIST CSF 2.0의 네 단계(Tier)는 순서대로 **Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), Adaptive (Tier 4)**입니다. [1]
+
+이 단계들은 비공식적이고 임시적인 대응(ad hoc responses)에서 시작해 기민하고(agile), 위험 기반이며(risk-informed), 지속 개선되는 접근까지의 엄격도를 나타냅니다. [1]
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 669-685, pages 31-32, section "CSF Tier"
+   location: lines 201-207, pages 12-13, section "3.2. CSF Tiers"
+   NIST CSF 2.0의 네 단계(Tier)는 순서대로 **Partial (Tier 1), Risk Informed (Tier 2), Repeatable (Tier 3), Adaptive (Tier 4)**입니다.
+

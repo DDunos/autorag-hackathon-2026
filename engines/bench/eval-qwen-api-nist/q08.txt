@@ -1,0 +1,14 @@
+﻿Q: NIST SP 800-207이 제시하는 제로 트러스트의 기본 원칙(tenet)은 몇 개야?
+exit: 0
+seconds: 67.7
+
+Reviewing the query.
+NIST SP 800-207은 제로 트러스트의 기본 원칙(tenet)을 **7개**로 제시하고 있습니다 [1].
+
+- 문서의 Section 2.1 "Tenets of Zero Trust"에서 numbered list로 7개의 tenet을 정의하고 있으며, 첫 번째는 "All data sources and computing services are considered resources", 두 번째는 "All communication is secured regardless of network location"입니다 [1].
+1. NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   location: lines 349-352, page 15, section "2 Zero Trust Basics"
+   location: lines 341-347, pages 14-15, section "2 Zero Trust Basics"
+   NIST SP 800-207은 제로 트러스트의 기본 원칙(tenet)을 **7개**로 제시하고 있습니다
+

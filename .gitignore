@@ -1,0 +1,23 @@
+# Secrets, local config, tool caches
+.tools/
+.autorag/
+.env
+*.key
+
+# Upstream clones (see README)
+AutoRAG/
+AutoRAG-pr/
+
+# Engine builds, caches, logs. Only small result files are kept.
+engines/*
+!engines/bench/
+!engines/*-status.txt
+engines/bench/*
+!engines/bench/*.csv
+!engines/bench/eval-qwen-api-nist/
+!engines/bench/eval-local-qwen4-q3-l4-nist/
+!engines/bench/refresh/
+engines/bench/refresh/*
+!engines/bench/refresh/*.json
+!engines/bench/refresh/results.csv
+*.log

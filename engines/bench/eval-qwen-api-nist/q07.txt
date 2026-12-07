@@ -1,0 +1,35 @@
+﻿Q: 제로 트러스트 아키텍처의 핵심 논리 구성요소 3가지와 각각의 역할은 뭐야?
+exit: 0
+seconds: 60.7
+
+Reviewing the query.
+Check whether
+Check whether any local document covers
+Check whether any local document covers Zero Trust Architecture components
+Find the section
+Find the section describing the 3
+Find the section describing the 3 core logical components (
+Find the section describing the 3 core logical components (PE, PA,
+Find the section describing the 3 core logical components (PE, PA, P
+Find the section describing the 3 core logical components (PE, PA, PEP)
+Read the detailed
+Read the detailed descriptions of the
+Read the detailed descriptions of the 3 core logical components
+Read the detailed descriptions of the 3 core logical components (PE, PA
+Read the detailed descriptions of the 3 core logical components (PE, PA,
+Read the detailed descriptions of the 3 core logical components (PE, PA, PEP)
+**NIST SP 800-207에 따른 제로 트러스트 아키텍처(ZTA)의 핵심 논리 구성요소 3가지는 Policy Engine(PE), Policy Administrator(PA), Policy Enforcement Point(PEP)입니다.** [1]
+
+| 구성요소 | 약어 | 역할 |
+|---|---|---|
+| **Policy Engine** | PE | 주체(subject)의 리소스 접근을 **허용·거부·철회할 최종 접근 결정을 내리는** 컴포넌트. 기업 정책과 CDM(지속 진단·완화) 시스템, 위협 인텔리전스 피드 등 외부 입력을 신뢰 알고리즘의 입력으로 사용하여 결정을 생성하고 기록함 [1] |
+| **Policy Administrator** | PA | PE의 결정에 따라 주체와 리소스 간 **통신 경로를 생성·차단하는** 컴포넌트. 세션별 인증 토큰/자격 증명을 생성하며, 승인 시 PEP에 통신 허용을 지시하고 거부 시 연결 종료를 신호함. PE와 밀접하게 연동되며 제어 평면(control plane)을 통해 PEP와 통신함 [1] |
+| **Policy Enforcement Point** | PEP | 주체와 기업 리소스 간 연결을 실제로 **활성화·모니터링·종료하는** 컴포넌트. PA와 통신하여 요청을 전달하고 정책 갱신을 수신함. 클라이언트 측(에이전트)과 리소스 측(게이트웨이)으로 나뉘어 배포될 수 있음 [1] |
+
+세 구성요소의 관계: **PE가 결정을 내리면 → PA가 그 결정을 실행하고 → PEP가 실제 네트워크 연결을 제어**하는 구조이며, 기존 PDP(Policy Decision Point)가 PE와 PA로 분리된 형태입니다 [1].
+1. NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   location: line 414, page 18, section "3 Logical Components of Zero Trust Architecture"
+   location: lines 414-533, pages 18-22, section "3 Logical Components of Zero Trust Architecture"
+   NIST SP 800-207에 따른 제로 트러스트 아키텍처(ZTA)의 핵심 논리 구성요소 3가지는 Policy Engine(PE), Policy Administrator(PA), Policy Enforcement Point(PEP)입니다.**
+

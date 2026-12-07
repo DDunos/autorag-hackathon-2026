@@ -1,0 +1,14 @@
+﻿Q: NIST CSF 2.0은 언제 발행됐어?
+exit: 0
+seconds: 44.8
+
+Reviewing the query.
+**NIST CSF 2.0**는 **2024년 2월 26일**에 발행됐습니다. [1][2]
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 1-9, pages 1-2, section "The NIST Cybersecurity Framework (CSF) 2.0"
+   NIST CSF 2.0**는 **2024년 2월 26일**에 발행됐습니다.
+2. README.md
+   source: C:\Users\SSAFY\Desktop\autorag\docs\README.md
+   location: lines 1-9, section "Example documents"
+

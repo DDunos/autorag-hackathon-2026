@@ -1,0 +1,95 @@
+﻿Q: NIST CSF 2.0의 Core Function은 몇 개이고 각각 뭐야?
+exit: 0
+seconds: 124.1
+
+Reviewing the query.
+fast answer (still verifying):
+**NIST CSF 2.0의 Core Function은 총 6개**입니다: **Govern( 거버넌스, GV), Identify(식별, ID), Protect(방어, PR), Detect(탐지, DE), Respond(대응, RS), Recover(복구, RC)**입니다. [1]
+
+| Function | 식별자 | Category 수 |
+|---|---|---|
+| Govern | GV | 5 (GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, GV.SC) |
+| Identify | ID | 3 (ID.AM, ID.RA, ID.IM) |
+| Protect | PR | 5 (PR.AA, PR.AT, PR.DS, PR.PS, PR.IR) |
+| Detect | DE | 2 (DE.CM, DE.AE) |
+| Respond | RS | 4 (RS.MA, RS.AN, RS.CO, RS.MI) |
+| Recover | RC | 2 (RC.RP, RC.CO) |
+
+- CSF 2.0의 최대 변경점은 CSF 1.1에 없던 **Govern Function이 6번째 Function으로 추가**된 것입니다. [1]
+- CSF 1.1의 5개 Function(Identify, Protect, Detect, Respond, Recover)은 그대로 유지됩니다. [1]
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 623-643, page 31, section "Appendix C. Glossary"
+   location: lines 307-319, page 20, section "Appendix A. CSF Core"
+   NIST CSF 2.0의 Core Function은 총 6개**입니다: **Govern( 거버넌스, GV), Identify(식별, ID), Protect(방어, PR), Detect(탐지, DE), Respond(대응, RS), Recover(복구, RC)**입니다.
+Append
+Appendix
+Appendix A
+Appendix A 표
+Appendix A 표에서
+Appendix A 표에서 Function
+Appendix A 표에서 Function별
+Appendix A 표에서 Function별 Category
+Appendix A 표에서 Function별 Category 수
+Appendix A 표에서 Function별 Category 수와
+Appendix A 표에서 Function별 Category 수와 식
+Appendix A 표에서 Function별 Category 수와 식별
+Appendix A 표에서 Function별 Category 수와 식별자
+Appendix A 표에서 Function별 Category 수와 식별자 검증
+Govern
+Govern Category
+Govern Category 식
+Govern Category 식별
+Govern Category 식별자
+Govern Category 식별자 전체
+Govern Category 식별자 전체 확인
+c
+c2
+c2의
+c2의 Govern
+c2의 Govern Category
+c2의 Govern Category 수
+c2의 Govern Category 수 오류
+c2의 Govern Category 수 오류(
+c2의 Govern Category 수 오류(5
+c2의 Govern Category 수 오류(5→
+c2의 Govern Category 수 오류(5→6
+c2의 Govern Category 수 오류(5→6)
+c2의 Govern Category 수 오류(5→6) 정
+c2의 Govern Category 수 오류(5→6) 정정
+Corrected c2 — Appendix A Table 1 원문 확인 결과 Govern에는 GV.OC·GV.RM·GV.RR·GV.PO·GV.OV·GV.SC 등 Category가 6개가 맞으나, 처음 답변은 개수를 5개로 잘못 기재함
+− | Function | 식별자 | Category 수 |
+− |---|---|---|
+− | Govern | GV | 5 (GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, GV.SC) |
+− | Identify | ID | 3 (ID.AM, ID.RA, ID.IM) |
+− | Protect | PR | 5 (PR.AA, PR.AT, PR.DS, PR.PS, PR.IR) |
+− | Detect | DE | 2 (DE.CM, DE.AE) |
+− | Respond | RS | 4 (RS.MA, RS.AN, RS.CO, RS.MI) |
+− | Recover | RC | 2 (RC.RP, RC.CO) |
++ | Function | 식별자 | Category 수 |
++     |---|---|---|
++     | Govern | GV | 6 (GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, GV.SC) |
++     | Identify | ID | 3 (ID.AM, ID.RA, ID.IM) |
++     | Protect | PR | 5 (PR.AA, PR.AT, PR.DS, PR.PS, PR.IR) |
++     | Detect | DE | 2 (DE.CM, DE.AE) |
++     | Respond | RS | 4 (RS.MA, RS.AN, RS.CO, RS.MI) |
++     | Recover | RC | 2 (RC.RP, RC.CO) |
+**NIST CSF 2.0의 Core Function은 총 6개**입니다: **Govern( 거버넌스, GV), Identify(식별, ID), Protect(방어, PR), Detect(탐지, DE), Respond(대응, RS), Recover(복구, RC)**입니다. [1]
+
+| Function | 식별자 | Category 수 |
+    |---|---|---|
+    | Govern | GV | 6 (GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, GV.SC) |
+    | Identify | ID | 3 (ID.AM, ID.RA, ID.IM) |
+    | Protect | PR | 5 (PR.AA, PR.AT, PR.DS, PR.PS, PR.IR) |
+    | Detect | DE | 2 (DE.CM, DE.AE) |
+    | Respond | RS | 4 (RS.MA, RS.AN, RS.CO, RS.MI) |
+    | Recover | RC | 2 (RC.RP, RC.CO) |
+
+- CSF 2.0의 최대 변경점은 CSF 1.1에 없던 **Govern Function이 6번째 Function으로 추가**된 것입니다. [1]
+- CSF 1.1의 5개 Function(Identify, Protect, Detect, Respond, Recover)은 그대로 유지됩니다. [1]
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 623-643, page 31, section "Appendix C. Glossary"
+   location: lines 307-319, page 20, section "Appendix A. CSF Core"
+   NIST CSF 2.0의 Core Function은 총 6개**입니다: **Govern( 거버넌스, GV), Identify(식별, ID), Protect(방어, PR), Detect(탐지, DE), Respond(대응, RS), Recover(복구, RC)**입니다.
+

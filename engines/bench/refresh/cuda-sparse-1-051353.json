@@ -1,0 +1,28 @@
+{
+  "searchPaths": [
+    "C:\\Users\\SSAFY\\Desktop\\autorag\\AutoRAG-pr\\docs"
+  ],
+  "workspacePath": "C:\\Users\\SSAFY\\Desktop\\autorag\\engines\\bench\\refresh\\cuda-sparse-ws-1-051353",
+  "memoryPath": "C:\\Users\\SSAFY\\.autorag\\memory.json",
+  "languages": [
+    "ko",
+    "en"
+  ],
+  "minSync": {
+    "enabled": true,
+    "autoInstall": true
+  },
+  "dupey": {
+    "enabled": true
+  },
+  "excludeExactDuplicates": true,
+  "jev": {
+    "backend": "openrouter"
+  },
+  "queryDecomposition": {
+    "model": {
+      "provider": "openrouter",
+      "id": "qwen/qwen3.7-flash"
+    }
+  }
+}

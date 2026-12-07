@@ -1,0 +1,103 @@
+﻿Q: 세 문서 중 GOVERN 기능을 정의한 프레임워크는 어떤 것들이야?
+exit: 0
+seconds: 236.3
+
+Reviewing the query.
+fast answer (still verifying):
+**세 문서 중 GOVERN 기능을 정의한 프레임워크는 2개 — NIST CSF 2.0(사이버보안 프레임워크)과 NIST AI RMF 1.0(AI 리스크 관리 프레임워크)입니다.**
+
+- **NIST Cybersecurity Framework (CSF) 2.0**: CSF Core의 6개 기능 중 GOVERN(GV)을 정의하며, "조직의 사이버보안 리스크 관리 전략·기대사항·정책이 수립되고 전달·모니터링된다"는 기능을 제공합니다.wheel 중심에 위치해 나머지 5개 기능(IDENTIFY, PROTECT, DETECT, RESPOND, RECOVER)을 안내합니다. [1]
+- **AI Risk Management Framework (AI RMF 1.0)**: 4개 기능(GOVERN, MAP, MEASURE, MANAGE) 중 GOVERN을 정의하며, AI 리스크 관리에 관한 조직의 문화·정책·책임을 조성하는 cross-cutting 기능으로, 다른 세 기능에 깊이 스며들도록 설계되었습니다. [2]
+- **Zero Trust Architecture (NIST SP 800-207)**: 세 번째 문서로, GOVERN功能的을 정의하는 프레임워크가 아닙니다(아직 상세 검증 전).
+
+참고: 두 프레임워크 모두 GOVERN을 나머지 기능들의 토대/횡단(cross-cutting) 기능으로 positioning 한다는 공통점이 있습니다.
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 125-131, page 8, section "2. Introduction to the CSF Core"
+   location: lines 153-155, page 9, section "2. Introduction to the CSF Core"
+   NIST Cybersecurity Framework (CSF) 2.0**: CSF Core의 6개 기능 중 GOVERN(GV)을 정의하며, "조직의 사이버보안 리스크 관리 전략·기대사항·정책이 수립되고 전달·모니터링된다"는 기능을 제공합니다.wheel 중심에 위치해 나머지 5개 기능(IDENTIFY, PROTECT, DETECT, RESPOND, RECOVER)을 안내합니다.
+2. NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   location: lines 144-150, page 8, section "Executive Summary"
+   location: lines 428-434, pages 25-26, section "5. AI RMF Core"
+   AI Risk Management Framework (AI RMF 1.0)**: 4개 기능(GOVERN, MAP, MEASURE, MANAGE) 중 GOVERN을 정의하며, AI 리스크 관리에 관한 조직의 문화·정책·책임을 조성하는 cross-cutting 기능으로, 다른 세 기능에 깊이 스며들도록 설계되었습니다.
+Verify
+Verify Zero
+Verify Zero Trust
+Verify Zero Trust Architecture
+Verify Zero Trust Architecture SP
+Verify Zero Trust Architecture SP 8
+Verify Zero Trust Architecture SP 80
+Verify Zero Trust Architecture SP 800
+Verify Zero Trust Architecture SP 800-
+Verify Zero Trust Architecture SP 800-2
+Verify Zero Trust Architecture SP 800-20
+Verify Zero Trust Architecture SP 800-207
+Verify Zero Trust Architecture SP 800-207 does
+Verify Zero Trust Architecture SP 800-207 does not
+Verify Zero Trust Architecture SP 800-207 does not define
+Verify Zero Trust Architecture SP 800-207 does not define GO
+Verify Zero Trust Architecture SP 800-207 does not define GOVERN
+Verify Zero Trust Architecture SP 800-207 does not define GOVERN function
+Confirm
+Confirm the
+Confirm the three
+Confirm the three documents
+Confirm the three documents listed
+Confirm the three documents listed in
+Confirm the three documents listed in README
+Double
+Double-check
+Double-check SP
+Double-check SP 8
+Double-check SP 80
+Double-check SP 800
+Double-check SP 800-
+Double-check SP 800-2
+Double-check SP 800-20
+Double-check SP 800-207
+Double-check SP 800-207 for
+Double-check SP 800-207 for any
+Double-check SP 800-207 for any governance
+Double-check SP 800-207 for any governance references
+Double-check SP 800-207 for any governance references (
+Double-check SP 800-207 for any governance references (case
+Double-check SP 800-207 for any governance references (case-ins
+Double-check SP 800-207 for any governance references (case-insensitive
+Double-check SP 800-207 for any governance references (case-insensitive)
+Replace
+Replace outdated
+Replace outdated un
+Replace outdated unverified
+Replace outdated unverified hedge
+Replace outdated unverified hedge in
+Replace outdated unverified hedge in c
+Replace outdated unverified hedge in c4
+Replace outdated unverified hedge in c4 with
+Replace outdated unverified hedge in c4 with verified
+Replace outdated unverified hedge in c4 with verified finding
+Corrected c4 — SP 800-207 원문 검증 완료: 'GOVERN' 기능 정의가 존재하지 않으며, 'governance'는 identity governance 같은 맥락에서 우발적으로만 등장함. '미검증' 표시가 더 이상 유효하지 않음.
+− - **Zero Trust Architecture (NIST SP 800-207)**: 세 번째 문서로, GOVERN功能的을 정의하는 프레임워크가 아닙니다(아직 상세 검증 전).
++ - **Zero Trust Architecture (NIST SP 800-207)**: 세 번째 문서이며, GOVERN 기능을 정의하지 않습니다. 문서 전체에 GOVERN 기능 관련 내용이 없고, 'identity governance' 같은 incidental 용례만 존재합니다. [3]
+**세 문서 중 GOVERN 기능을 정의한 프레임워크는 2개 — NIST CSF 2.0(사이버보안 프레임워크)과 NIST AI RMF 1.0(AI 리스크 관리 프레임워크)입니다.**
+
+- **NIST Cybersecurity Framework (CSF) 2.0**: CSF Core의 6개 기능 중 GOVERN(GV)을 정의하며, "조직의 사이버보안 리스크 관리 전략·기대사항·정책이 수립되고 전달·모니터링된다"는 기능을 제공합니다.wheel 중심에 위치해 나머지 5개 기능(IDENTIFY, PROTECT, DETECT, RESPOND, RECOVER)을 안내합니다. [1]
+- **AI Risk Management Framework (AI RMF 1.0)**: 4개 기능(GOVERN, MAP, MEASURE, MANAGE) 중 GOVERN을 정의하며, AI 리스크 관리에 관한 조직의 문화·정책·책임을 조성하는 cross-cutting 기능으로, 다른 세 기능에 깊이 스며들도록 설계되었습니다. [2]
+- **Zero Trust Architecture (NIST SP 800-207)**: 세 번째 문서이며, GOVERN 기능을 정의하지 않습니다. 문서 전체에 GOVERN 기능 관련 내용이 없고, 'identity governance' 같은 incidental 용례만 존재합니다. [3]
+
+참고: 두 프레임워크 모두 GOVERN을 나머지 기능들의 토대/횡단(cross-cutting) 기능으로 positioning 한다는 공통점이 있습니다.
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 125-131, page 8, section "2. Introduction to the CSF Core"
+   location: lines 153-155, page 9, section "2. Introduction to the CSF Core"
+   NIST Cybersecurity Framework (CSF) 2.0**: CSF Core의 6개 기능 중 GOVERN(GV)을 정의하며, "조직의 사이버보안 리스크 관리 전략·기대사항·정책이 수립되고 전달·모니터링된다"는 기능을 제공합니다.wheel 중심에 위치해 나머지 5개 기능(IDENTIFY, PROTECT, DETECT, RESPOND, RECOVER)을 안내합니다.
+2. NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   location: lines 144-150, page 8, section "Executive Summary"
+   location: lines 428-434, pages 25-26, section "5. AI RMF Core"
+   AI Risk Management Framework (AI RMF 1.0)**: 4개 기능(GOVERN, MAP, MEASURE, MANAGE) 중 GOVERN을 정의하며, AI 리스크 관리에 관한 조직의 문화·정책·책임을 조성하는 cross-cutting 기능으로, 다른 세 기능에 깊이 스며들도록 설계되었습니다.
+3. NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   location: line 478, page 20, section "3 Logical Components of Zero Trust Architecture"
+   문서 전체에 GOVERN 기능 관련 내용이 없고, 'identity governance' 같은 incidental 용례만 존재합니다.
+

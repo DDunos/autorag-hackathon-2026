@@ -1,0 +1,19 @@
+﻿Q: AI RMF Core를 구성하는 기능 4가지는 뭐야?
+exit: 0
+seconds: 93.4
+
+Reviewing the query.
+**AI RMF Core는 GOVERN, MAP, MEASURE, MANAGE의 4가지 기능으로 구성됩니다** [1].
+
+- 각 기능은 다시 카테고리(Category)와 하위 카테고리(Subcategory)로 세분화되며, 구체적인 액션(Action)과 아웃컴(Outcome)으로 이어집니다 [1].
+- **GOVERN**은 조직의 AI 리스크 관리 과정 전체에 적용되는 횡단적(cross-cutting) 기능으로, 나머지 세 기능에 스며들며 리스크 관리 문화를 구현합니다 [1].
+- MAP, MEASURE, MANAGE는 특정 AI 시스템 맥락과 AI 생애주기의 특정 단계에 적용될 수 있으며, GOVERN 아래에 배치된 뒤 MAP → MEASURE/MANAGE 순으로 통합되는 것을 권장합니다 [1].
+1. NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   location: lines 412-426, pages 24-25, section "4. Effectiveness of the AI RMF"
+   location: lines 144-150, page 8, section "Executive Summary"
+   location: lines 428-434, pages 25-26, section "5. AI RMF Core"
+   location: lines 448-466, page 26, section "5. AI RMF Core"
+   location: lines 436-446, page 26, section "5. AI RMF Core"
+   AI RMF Core는 GOVERN, MAP, MEASURE, MANAGE의 4가지 기능으로 구성됩니다**
+

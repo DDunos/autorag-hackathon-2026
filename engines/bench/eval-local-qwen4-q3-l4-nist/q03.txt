@@ -1,0 +1,31 @@
+﻿Q: AI RMF는 늦어도 언제까지 AI 커뮤니티의 공식 의견을 받아 검토될 예정이야?
+exit: 0
+seconds: 65.1
+
+Reviewing the query.
+fast answer (still verifying):
+**AI RMF는 늦어도 2028년까지 AI 커뮤니티의 공식적 의견 수렴을 포함한 검토(formal input review)를 받을 예정**입니다.
+
+- AI RMF는 "살아있는 문서(living document)"로 설계되었으며, NIST는 프레임워크의 내용과 유용성을 정기적으로 검토하여 업데이트가 적절한지 판단한다고 명시되어 있습니다.
+- 이 검토 중 AI 커뮤니티의 공식 의견을 반영하는 절차가 **2028년 이내(no later than 2028)**에 이루어질 것으로 예상됩니다. [1]
+- 참고로 AI RMF Playbook에 대한 의견은 수시로 AIframework@nist.gov로 보내면 반기별로 검토·반영됩니다. [1]
+1. NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   location: lines 17-23, page 3, section "Artificial Intelligence Risk Management Framework (AI RMF 1.0)"
+   이 검토 중 AI 커뮤니티의 공식 의견을 반영하는 절차가 **2028년 이내(no later than 2028)**에 이루어질 것으로 예상됩니다.
+AI
+AI RM
+AI RMF
+AI RMF 업데이트
+AI RMF 업데이트 일정
+AI RMF 업데이트 일정 원
+AI RMF 업데이트 일정 원문
+AI RMF 업데이트 일정 원문 확인
+**검증 완료** — 원문(NIST AI RMF 1.0, Update Schedule and Versions 절)에서 "a review with formal input from the AI community is expected to take place no later than 2028" 문구를 직접 확인했으며, 첫 답변의 모든 주장이 원문과 일치함을 확인했습니다. [1]
+
+변경 사항 없음 — 첫 답변이 원문 검증에서 그대로 확정되었습니다.
+1. NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   location: lines 15-26, pages 2-4, section "Artificial Intelligence Risk Management Framework (AI RMF 1.0)"
+   검증 완료** — 원문(NIST AI RMF 1.0, Update Schedule and Versions 절)에서 "a review with formal input from the AI community is expected to take place no later than 2028" 문구를 직접 확인했으며, 첫 답변의 모든 주장이 원문과 일치함을 확인했습니다.
+

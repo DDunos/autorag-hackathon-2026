@@ -1,0 +1,24 @@
+﻿Q: NIST CSF 2.0의 Core Function은 몇 개이고 각각 뭐야?
+exit: 0
+seconds: 69.5
+
+Reviewing the query.
+**NIST CSF 2.0의 Core Function은 총 6개입니다.**
+
+각 Function과 해당 Category는 다음과 같습니다 [1]:
+
+| Function | 약어 | 주요 Category |
+|---|---|---|
+| **Govern** | GV | Organizational Context, Risk Management Strategy, Roles/Responsibilities, Policy, Oversight, Cybersecurity Supply Chain Risk Management |
+| **Identify** | ID | Asset Management, Risk Assessment, Improvement |
+| **Protect** | PR | Identity Management & Access Control, Awareness & Training, Data Security, Platform Security, Technology Infrastructure Resilience |
+| **Detect** | DE | Continuous Monitoring, Adverse Event Analysis |
+| **Respond** | RS | Incident Management, Incident Analysis, Incident Response Reporting & Communication, Incident Mitigation |
+| **Recover** | RC | Incident Recovery Plan Execution, Incident Recovery Communication |
+
+참고로 CSF 2.0에서 새로 추가된 Function은 **Govern**이며, CSF 1.1의 5개 Function(Identify, Protect, Detect, Respond, Recover)에 Govern이 추가되어 6개가 되었습니다 [1].
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 623-643, page 31, section "Appendix C. Glossary"
+   각 Function과 해당 Category는 다음과 같습니다
+

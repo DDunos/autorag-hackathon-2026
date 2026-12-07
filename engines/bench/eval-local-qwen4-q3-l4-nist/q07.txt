@@ -1,0 +1,71 @@
+﻿Q: 제로 트러스트 아키텍처의 핵심 논리 구성요소 3가지와 각각의 역할은 뭐야?
+exit: 0
+seconds: 61.5
+
+Reviewing the query.
+N
+NIST
+NIST SP
+NIST SP 8
+NIST SP 80
+NIST SP 800
+NIST SP 800-
+NIST SP 800-2
+NIST SP 800-20
+NIST SP 800-207
+NIST SP 800-207 PDF
+NIST SP 800-207 PDF에서
+NIST SP 800-207 PDF에서 핵심
+NIST SP 800-207 PDF에서 핵심 논
+NIST SP 800-207 PDF에서 핵심 논리
+NIST SP 800-207 PDF에서 핵심 논리 구성
+NIST SP 800-207 PDF에서 핵심 논리 구성요소
+NIST SP 800-207 PDF에서 핵심 논리 구성요소 관련
+NIST SP 800-207 PDF에서 핵심 논리 구성요소 관련 본문
+NIST SP 800-207 PDF에서 핵심 논리 구성요소 관련 본문 검색
+핵
+핵심
+핵심 논
+핵심 논리
+핵심 논리 구성
+핵심 논리 구성요소
+핵심 논리 구성요소 본문
+핵심 논리 구성요소 본문 단
+핵심 논리 구성요소 본문 단락
+핵심 논리 구성요소 본문 단락 위치
+핵심 논리 구성요소 본문 단락 위치 확인
+핵
+핵심
+핵심 3
+핵심 3개
+핵심 3개 구성
+핵심 3개 구성요소
+핵심 3개 구성요소(
+핵심 3개 구성요소(PE
+핵심 3개 구성요소(PE,
+핵심 3개 구성요소(PE, PA
+핵심 3개 구성요소(PE, PA,
+핵심 3개 구성요소(PE, PA, P
+핵심 3개 구성요소(PE, PA, PEP
+핵심 3개 구성요소(PE, PA, PEP)
+핵심 3개 구성요소(PE, PA, PEP)의
+핵심 3개 구성요소(PE, PA, PEP)의 역할
+핵심 3개 구성요소(PE, PA, PEP)의 역할 설명
+핵심 3개 구성요소(PE, PA, PEP)의 역할 설명 원
+핵심 3개 구성요소(PE, PA, PEP)의 역할 설명 원문
+핵심 3개 구성요소(PE, PA, PEP)의 역할 설명 원문 확인
+**NIST SP 800-207이 정의하는 제로 트러스트 아키텍처(ZTA)의 핵심 논리 구성요소 3가지는 정책 엔진(PE), 정책 관리자(PA), 정책 집행 지점(PEP)이며, 정책 결정점(PDP)이 PE와 PA로 세분화된 구조입니다** [1].
+
+- **정책 엔진(Policy Engine, PE)**: 특정 주체의 리소스 접근을 최종적으로 승인·거부·취소하는 결정 권한을 가집니다. 엔터프라이즈 정책과 외부 입력(CDM 시스템, 위협 인텔리전스 등)을 신뢰(trust) 알고리즘에 넣어 결정하며, 결정을记录和不做하고 로그에 남깁니다 [1].
+- **정책 관리자(Policy Administrator, PA)**: PE의 결정을 실제 집행합니다. 주체와 리소스 간의 통신 경로를 생성·종료(PEP에 명령)하고, 세션별 인증 토큰/자격 증명을 발급하며, 승인된 세션은 PEP를 구성해 시작을 허용하고 거부된 세션은 연결 종료를 신호합니다. PE와 짝을 이루어 제어 평면(control plane)으로 PEP와 통신합니다 [1].
+- **정책 집행 지점(Policy Enforcement Point, PEP)**: 주체와 리소스 간 연결을 실제로 열고, 모니터링하고, 종료하는 실행 시스템입니다. PA와 통신하며 요청 전달 및 정책 업데이트를 수신하고, 클라이언트 에이전트와 리소스 게이트웨이로 나뉠 수 있으며 그 뒤쪽에 리소스를-hosting하는 신뢰 영역(trust zone)이 배치됩니다 [1].
+
+이 세 요소는 제어 평면으로 상호 통신하고 애플리케이션 데이터는 데이터 평면으로 오며, PE와 PA는 물리적으로 하나의 서비스로 결합 구현될 수도 있습니다 [1].
+
+참고로 PE가 판단에 활용하는 외부 입력源으로는 CDM 시스템, 산업 규정 준수 시스템, 위협 인텔리전스 피드, 네트워크/시스템 활동 로그, 데이터 접근 정책, 엔터프라이즈 PKI, ID 관리 시스템, SIEM 등이 있습니다 [1].
+1. NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   location: line 414, page 18, section "3 Logical Components of Zero Trust Architecture"
+   location: lines 414-533, pages 18-22, section "3 Logical Components of Zero Trust Architecture"
+   NIST SP 800-207이 정의하는 제로 트러스트 아키텍처(ZTA)의 핵심 논리 구성요소 3가지는 정책 엔진(PE), 정책 관리자(PA), 정책 집행 지점(PEP)이며, 정책 결정점(PDP)이 PE와 PA로 세분화된 구조입니다**
+

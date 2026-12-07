@@ -1,0 +1,27 @@
+﻿Q: AI RMF가 말하는 신뢰할 수 있는 AI 시스템의 특성 7가지를 알려줘.
+exit: 0
+seconds: 80.6
+
+Reviewing the query.
+**NIST AI RMF가 말하는 신뢰할 수 있는 AI 시스템의 특성 7가지는 다음과 같습니다** (NIST AI 100-1, Fig. 4 및 Part 1의 섹션 3.1~3.7):
+
+| # | 특성 | 한글 |
+|---|------|------|
+| 1 | Valid and Reliable | 타당하고 신뢰할 수 있음 |
+| 2 | Safe | 안전함 |
+| 3 | Secure and Resilient | 보안성이 있고 회복력이 있음 |
+| 4 | Accountable and Transparent | 책임지고 투명함 |
+| 5 | Explainable and Interpretable | 설명 가능하고 해석 가능함 |
+| 6 | Privacy-Enhanced | 프라이버시가 보호됨 |
+| 7 | Fair – with Harmful Bias Managed | 공정함 (유해한 편향 관리됨) |
+
+- **Valid & Reliable(타당성·신뢰성)**은 다른 모든 특성의 기반이 되는 필수 조건으로, 정확성(accuracy), 견고성(robustness), 일반화 가능성 등을 포함합니다 [1].
+- **Accountable & Transparent(책임성·투명성)**은 다른 모든 특성 전반에 걸쳐 적용되는 수직 요소로 도解됩니다 [1].
+- 출처: NIST AI Risk Management Framework 1.0 (AI RMF 1.0)[1]
+1. NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.AI.100-1_AI-Risk-Management-Framework-1.0.pdf
+   location: lines 324-328, page 19, section "3.1 Valid and Reliable"
+   location: lines 318-322, pages 18-19, section "3.1 Valid and Reliable"
+   location: lines 280-284, page 17, section "3. AI Risks and Trustworthiness"
+   Valid & Reliable(타당성·신뢰성)**은 다른 모든 특성의 기반이 되는 필수 조건으로, 정확성(accuracy), 견고성(robustness), 일반화 가능성 등을 포함합니다
+
