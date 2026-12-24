@@ -6,6 +6,7 @@ Build with Qwen: AutoRAG Hackathon 2026 (오픈소스 트랙) 준비 과정의 �
 
 | 경로 | 내용 |
 |------|------|
+| `CONTINUE_PROMPT.md` | 해커톤 PR 작업을 이어갈 때 붙여 넣는 프롬프트 |
 | `HANDOFF.md` | 다른 환경에서 이어갈 때 쓸 프롬프트, 현재 상태, 남은 일 |
 | `DEMO.md` | 시연 순서와 리허설 결과 |
 | `CLAUDE.md` | 작업 노트. 결정, 조사 결과, 측정값을 날짜순으로 기록 |
