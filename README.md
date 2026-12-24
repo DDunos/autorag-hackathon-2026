@@ -6,13 +6,15 @@ Build with Qwen: AutoRAG Hackathon 2026 (오픈소스 트랙) 준비 과정의 �
 
 | 경로 | 내용 |
 |------|------|
+| `HANDOFF.md` | 다른 환경에서 이어갈 때 쓸 프롬프트, 현재 상태, 남은 일 |
+| `DEMO.md` | 시연 순서와 리허설 결과 |
 | `CLAUDE.md` | 작업 노트. 결정, 조사 결과, 측정값을 날짜순으로 기록 |
 | `docs/` | 예시 문서 (NIST 공개 문서 3개). 출처와 라이선스는 `docs/README.md` |
 | `eval/` | 10문항 질문, 기대 답, 결과 (`RESULTS.md`) |
 | `tools/` | GPU 빌드, 임베딩/refresh 벤치, 10문항 실행 스크립트 (PowerShell) |
 | `colab/` | Colab에서 로컬 Qwen 서버(llama.cpp, Ollama)를 띄우는 스크립트 |
 | `engines/bench/` | 벤치 결과 (CSV, JSON)와 10문항 답변 원문 |
-| `pr/` | AutoRAG 이슈 초안 (영어, 한국어) |
+| `pr/` | AutoRAG 이슈 초안 (영어, 한국어)과 PR 코드 패치 (`pr/patches/`) |
 
 ## 주요 결과
 

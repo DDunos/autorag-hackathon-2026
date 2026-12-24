@@ -1,0 +1,243 @@
+From ed53c6332c60770472ff0bb0a022f60b7a5ed2ff Mon Sep 17 00:00:00 2001
+From: DDunos <jijo0718@gmail.com>
+Date: Mon, 7 Dec 2026 09:39:14 +0900
+Subject: [PATCH] fix(config): decide and decompose with the session model when
+ the default has no credential
+
+The default small model for question decomposition, which is also the
+sLLM fallback for Jev, lives on OpenRouter (or Dazzi Models when signed
+in). Someone who signed in to one other provider has neither a Jev
+credential nor one for that default, so every search stops with
+decision-model-unavailable until they edit jev and queryDecomposition
+by hand.
+
+When no jev.sllm.model or queryDecomposition.model is configured, the
+default has no credential, and the session model has one:
+
+- resolveSllmDecisionModel returns the session model, so the existing
+  Jev -> sLLM fallback (and its decision-model-fallback warning) works.
+- resolveQueryDecompositionModel returns undefined, which already means
+  "the session model decomposes".
+
+A configured model, or a default that has a credential, is unchanged.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Signed-off-by: DDunos <jijo0718@gmail.com>
+---
+ docs/guide/models.md                        |  4 +-
+ src/cli/config.ts                           | 50 +++++++++++++++---
+ test/cli/config.jev.test.ts                 | 57 +++++++++++++++++++++
+ test/cli/config.query-decomposition.test.ts | 31 +++++++++++
+ 4 files changed, 133 insertions(+), 9 deletions(-)
+
+diff --git a/docs/guide/models.md b/docs/guide/models.md
+index 8f8f25e..9dca5df 100644
+--- a/docs/guide/models.md
++++ b/docs/guide/models.md
+@@ -100,11 +100,11 @@ The default backend is `dazzi` when signed in to Dazzi Models, otherwise `openro
+ 
+ List the candidates with `autorag models list --decision --available`; never invent a model id. A failing Jev stops `autorag search` with `[decision-model-unavailable]` and a typed `reason`: `missing-credential`, `unauthorized`, `model-not-found`, `payment-required`, `unreachable`, or `rate-limited`.
+ 
+-`jev.backend: "sllm"` decides with the small chat model alone and needs no Jev credential. When Jev is unavailable, the session can run on a fallback small chat model (`jev.sllm.model`) and warns `decision-model-fallback`; set `"fallback": false` to fail instead.
++`jev.backend: "sllm"` decides with the small chat model alone and needs no Jev credential. When Jev is unavailable, the session can run on a fallback small chat model (`jev.sllm.model`) and warns `decision-model-fallback`; set `"fallback": false` to fail instead. With no `jev.sllm.model` and no `queryDecomposition.model`, the fallback is the default decomposition model below; when that default has no credential (for example, signed in to another provider only, with no OpenRouter key) and the search model does, the search model decides instead, so a search works with a single provider's credential. It is usually larger and slower than a small model, so name a small one in `jev.sllm.model` when you can.
+ 
+ ## Question decomposition
+ 
+-On by default. `queryDecomposition` splits a multi-part question into at most five parallel search queries. The default model is `dazzi/openai/gpt-6-luna` when signed in to Dazzi Models, otherwise `openrouter/qwen/qwen3.7-flash`. Any catalog `provider`/`id` works with the same fields as the top-level `model`; `"queryDecomposition": false` decomposes with the search model itself.
++On by default. `queryDecomposition` splits a multi-part question into at most five parallel search queries. The default model is `dazzi/openai/gpt-6-luna` when signed in to Dazzi Models, otherwise `openrouter/qwen/qwen3.7-flash`. Any catalog `provider`/`id` works with the same fields as the top-level `model`; `"queryDecomposition": false` decomposes with the search model itself. The same happens without `false` when no model is named, the default has no credential, and the search model has one.
+ 
+ ## Hosted Dazzi Models provider
+ 
+diff --git a/src/cli/config.ts b/src/cli/config.ts
+index b3108a6..52bbb42 100644
+--- a/src/cli/config.ts
++++ b/src/cli/config.ts
+@@ -2800,18 +2800,49 @@ export async function validateAgentConfigFile(
+ 	}
+ }
+ 
++/**
++ * The default small model ({@link defaultQueryDecompositionModel}) lives on OpenRouter or Dazzi Models. Someone who
++ * signed in to another provider has no credential for it, so the default cannot answer. Returns the session model
++ * when that is the case and the session model does have a credential; undefined keeps the default.
++ */
++async function sessionModelReplacingDefault(
++	config: CliConfig,
++	options: ResolveAgentModelOptions,
++): Promise<ResolvedAgentModel | undefined> {
++	try {
++		const fallback = await resolveAgentModelCore(
++			{ ...config, model: defaultQueryDecompositionModel(resolveAgentDir(options)) },
++			options,
++		);
++		if (fallback.auth.present) return undefined;
++		const session = await resolveAgentModelCore(config, options);
++		if (!session.auth.present) return undefined;
++		return {
++			model: session.model,
++			...(session.auth.apiKey !== undefined ? { apiKey: session.auth.apiKey } : {}),
++			...(session.auth.providerApiKeys !== undefined ? { providerApiKeys: session.auth.providerApiKeys } : {}),
++		};
++	} catch {
++		return undefined;
++	}
++}
++
+ /**
+  * Resolve the question-decomposition model and its credential through the same
+  * chain as the agent model. An absent section or `{}` uses
+- * {@link defaultQueryDecompositionModel}; `queryDecomposition: false`
+- * returns undefined so the agent's own model decomposes.
++ * {@link defaultQueryDecompositionModel}, or the agent's own model when that default has no credential and the
++ * agent's model does; `queryDecomposition: false` returns undefined so the agent's own model decomposes.
+  */
+ export async function resolveQueryDecompositionModel(
+ 	config: CliConfig,
+ 	options: ResolveAgentModelOptions = {},
+ ): Promise<DecompositionModel | undefined> {
+ 	if (config.queryDecomposition === false) return undefined;
+-	const reference = config.queryDecomposition?.model ?? defaultQueryDecompositionModel(resolveAgentDir(options));
++	const configured = config.queryDecomposition?.model;
++	// With no usable default, returning undefined lets the session model decompose, as `false` does.
++	if (configured === undefined && (await sessionModelReplacingDefault(config, options)) !== undefined)
++		return undefined;
++	const reference = configured ?? defaultQueryDecompositionModel(resolveAgentDir(options));
+ 	const resolved = await resolveAgentModel({ ...config, model: reference }, options);
+ 	const apiKey = resolved.apiKey ?? resolved.providerApiKeys?.[resolved.model.provider];
+ 	return { model: resolved.model, ...(apiKey !== undefined ? { apiKey } : {}) };
+@@ -2819,7 +2850,8 @@ export async function resolveQueryDecompositionModel(
+ 
+ /**
+  * Resolve the sLLM and its credential through the same chain as the agent model. `jev.sllm.model` names it;
+- * absent, it is the question-decomposition model (its configured one, else {@link defaultQueryDecompositionModel}).
++ * absent, it is the question-decomposition model (its configured one, else {@link defaultQueryDecompositionModel},
++ * else the agent's own model when that default has no credential and the agent's model does).
+  * It decides in Jev's place when `jev.backend` is `sllm`, and otherwise is Jev's fallback; `jev.fallback: false`
+  * returns undefined for the fallback, so a session without Jev fails.
+  */
+@@ -2829,9 +2861,13 @@ export async function resolveSllmDecisionModel(
+ ): Promise<SllmDecisionModel | undefined> {
+ 	if (config.jev?.backend !== SLLM_BACKEND && config.jev?.fallback === false) return undefined;
+ 	const decomposition = config.queryDecomposition === false ? undefined : config.queryDecomposition?.model;
+-	const reference =
+-		config.jev?.sllm?.model ?? decomposition ?? defaultQueryDecompositionModel(resolveAgentDir(options));
+-	const resolved = await resolveAgentModel({ ...config, model: reference }, options);
++	const configured = config.jev?.sllm?.model ?? decomposition;
++	const resolved =
++		(configured === undefined ? await sessionModelReplacingDefault(config, options) : undefined) ??
++		(await resolveAgentModel(
++			{ ...config, model: configured ?? defaultQueryDecompositionModel(resolveAgentDir(options)) },
++			options,
++		));
+ 	const apiKey = resolved.apiKey ?? resolved.providerApiKeys?.[resolved.model.provider];
+ 	return { model: resolved.model, ...(apiKey !== undefined ? { apiKey } : {}) };
+ }
+diff --git a/test/cli/config.jev.test.ts b/test/cli/config.jev.test.ts
+index 54485d7..fee8ff9 100644
+--- a/test/cli/config.jev.test.ts
++++ b/test/cli/config.jev.test.ts
+@@ -185,4 +185,61 @@ describe("resolveSllmDecisionModel", () => {
+ 		const resolved = await resolveSllmDecisionModel(baseConfig({ backend: "sllm" }), options);
+ 		expect(`${resolved?.model.provider}/${resolved?.model.id}`).toBe("openrouter/qwen/qwen3.7-flash");
+ 	});
++
++	describe("when the default small model has no credential", () => {
++		const sessionModel = {
++			provider: "local-test",
++			id: "session-model",
++			baseUrl: "http://127.0.0.1:9/v1",
++			apiKeyEnv: "LOCAL_TEST_API_KEY",
++		};
++		const savedOpenRouterKey = process.env.OPENROUTER_API_KEY;
++
++		beforeEach(() => {
++			delete process.env.OPENROUTER_API_KEY;
++		});
++
++		afterEach(() => {
++			if (savedOpenRouterKey === undefined) delete process.env.OPENROUTER_API_KEY;
++			else process.env.OPENROUTER_API_KEY = savedOpenRouterKey;
++		});
++
++		it("decides with the session model when that one has a credential", async () => {
++			const options = {
++				runtime: await runtime(),
++				agentDir: join(root, "agent"),
++				env: { LOCAL_TEST_API_KEY: "session-key" },
++			};
++			const resolved = await resolveSllmDecisionModel({ ...baseConfig(), model: sessionModel }, options);
++			expect(`${resolved?.model.provider}/${resolved?.model.id}`).toBe("local-test/session-model");
++			expect(resolved?.apiKey).toBe("session-key");
++		});
++
++		it("keeps the default when it has a credential, and a configured sLLM always", async () => {
++			const options = {
++				runtime: await runtime(),
++				agentDir: join(root, "agent"),
++				env: { LOCAL_TEST_API_KEY: "session-key" },
++			};
++			process.env.OPENROUTER_API_KEY = "or-key";
++			const byDefault = await resolveSllmDecisionModel({ ...baseConfig(), model: sessionModel }, options);
++			expect(byDefault?.model.provider).toBe("openrouter");
++
++			delete process.env.OPENROUTER_API_KEY;
++			const named = await resolveSllmDecisionModel(
++				{
++					...baseConfig({ sllm: { model: { provider: "openrouter", id: "qwen/qwen3.8-flash" } } }),
++					model: sessionModel,
++				},
++				options,
++			);
++			expect(named?.model.id).toBe("qwen/qwen3.8-flash");
++		});
++
++		it("keeps the default when the session model has no credential either", async () => {
++			const options = { runtime: await runtime(), agentDir: join(root, "agent"), env: {} };
++			const resolved = await resolveSllmDecisionModel({ ...baseConfig(), model: sessionModel }, options);
++			expect(resolved?.model.provider).toBe("openrouter");
++		});
++	});
+ });
+diff --git a/test/cli/config.query-decomposition.test.ts b/test/cli/config.query-decomposition.test.ts
+index 29f9561..3117534 100644
+--- a/test/cli/config.query-decomposition.test.ts
++++ b/test/cli/config.query-decomposition.test.ts
+@@ -85,4 +85,35 @@ describe("queryDecomposition config", () => {
+ 		expect(resolved?.model).toMatchObject({ provider: "openai", id: "gpt-6-luna" });
+ 		expect(resolved?.apiKey).toBe("sk-decompose");
+ 	});
++
++	it("lets the session model decompose when the default has no credential and the session model does", async () => {
++		const savedOpenRouterKey = process.env.OPENROUTER_API_KEY;
++		delete process.env.OPENROUTER_API_KEY;
++		try {
++			const config = {
++				searchPaths: ["."],
++				workspacePath: root,
++				memoryPath: join(root, "memory.json"),
++				model: {
++					provider: "local-test",
++					id: "session-model",
++					baseUrl: "http://127.0.0.1:9/v1",
++					apiKeyEnv: "LOCAL_TEST_API_KEY",
++				},
++			};
++			const options = { configPath: join(root, "missing.toml"), agentDir: join(root, "agent") };
++			expect(
++				await resolveQueryDecompositionModel(config, { ...options, env: { LOCAL_TEST_API_KEY: "session-key" } }),
++			).toBeUndefined();
++			process.env.OPENROUTER_API_KEY = "or-key";
++			const withDefaultKey = await resolveQueryDecompositionModel(config, {
++				...options,
++				env: { LOCAL_TEST_API_KEY: "session-key" },
++			});
++			expect(withDefaultKey?.model.provider).toBe("openrouter");
++		} finally {
++			if (savedOpenRouterKey === undefined) delete process.env.OPENROUTER_API_KEY;
++			else process.env.OPENROUTER_API_KEY = savedOpenRouterKey;
++		}
++	});
+ });
+-- 
+2.56.1.windows.1
+

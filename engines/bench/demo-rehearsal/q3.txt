@@ -1,0 +1,12 @@
+﻿Reviewing the query.
+**NIST SP 800-207이 소개하는 제로 트러스트 배치 모델 4가지**는 다음과 같습니다:
+
+1. **Device Agent/Gateway-Based Deployment** (3.2.1) — 각 엔터프라이즈 자산에 디바이스 에이전트를 설치하고, 각 리소스 앞에는 게이트웨이를 배치하여 프록시 역할을 수행하는 모델 [1]
+2. **Enclave-Based Deployment** (3.2.2) — 게이트웨이를 개별 리소스가 아닌 리소스 인클레이브(예: 온프레미스 데이터센터) 경계에 배치하는 모델 [1]
+3. **Resource Portal-Based Deployment** (3.2.3)
+4. **Device Application Sandboxing** (3.2.4)
+1. NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.SP.800-207_Zero-Trust-Architecture.pdf
+   location: lines 528-532, page 22, section "3 Logical Components of Zero Trust Architecture"
+   location: lines 554-558, page 23, section "3 Logical Components of Zero Trust Architecture"
+   Device Agent/Gateway-Based Deployment** (3.2.1) — 각 엔터프라이즈 자산에 디바이스 에이전트를 설치하고, 각 리소스 앞에는 게이트웨이를 배치하여 프록시 역할을 수행하는 모델

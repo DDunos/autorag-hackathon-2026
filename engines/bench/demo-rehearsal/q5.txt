@@ -1,0 +1,55 @@
+﻿Reviewing the query.
+Check
+Check if any of the
+Check if any of the three NIST
+Check if any of the three NIST documents (AI RM
+Check if any of the three NIST documents (AI RMF 1
+Check if any of the three NIST documents (AI RMF 1.0, CSF
+Check if any of the three NIST documents (AI RMF 1.0, CSF 2.0
+Check if any of the three NIST documents (AI RMF 1.0, CSF 2.0, SP 8
+Check if any of the three NIST documents (AI RMF 1.0, CSF 2.0, SP 800
+Check if any of the three NIST documents (AI RMF 1.0, CSF 2.0, SP 800-207
+Check if any of the three NIST documents (AI RMF 1.0, CSF 2.0, SP 800-207) reference Korea's
+Check if any of the three NIST documents (AI RMF 1.0, CSF 2.0, SP 800-207) reference Korea's PIPA
+fast answer (still verifying):
+세 문서의 내용을 더 정밀하게 검색해서 한국 개인정보보호법(PIPA) 언급 여부를 확인 중입니다.
+Search
+Search for PIPA mentions
+Search for PIPA mentions in the three N
+Search for PIPA mentions in the three NIST documents
+Search for
+Search for Korea mentions in the
+Search for Korea mentions in the three N
+Search for Korea mentions in the three NIST documents
+Search for Personal
+Search for Personal Information Protection Act mentions
+Search for
+Search for Korean characters (개인
+Search for Korean characters (개인정보보호법
+Search for Korean characters (개인정보보호법)
+Search for
+Search for South Korea or Republic
+Search for South Korea or Republic of Korea
+Search for
+Search for privacy-related Korean law
+Search for privacy-related Korean law references
+Search for GDPR
+Search for GDPR as a comparison point
+Search for GDPR as a comparison point for international privacy laws
+Replace
+Replace the placeholder "search
+Replace the placeholder "searching" claim
+Replace the placeholder "searching" claim with the verified finding
+Replace the placeholder "searching" claim with the verified finding that none of the
+Replace the placeholder "searching" claim with the verified finding that none of the three documents mention
+Replace the placeholder "searching" claim with the verified finding that none of the three documents mention PIPA
+Ret
+Retract the placeholder claim
+Retract the placeholder claim since the search is
+Retract the placeholder claim since the search is complete and the result
+Retract the placeholder claim since the search is complete and the result is a confirmed negative
+Retracted c1 — 검색이 완료되어 더 이상 '확인 중' 상태가 아님.
+− 세 문서의 내용을 더 정밀하게 검색해서 한국 개인정보보호법(PIPA) 언급 여부를 확인 중입니다.
+**세 문서 중 어느 곳에서도 한국 개인정보보호법(PIPA)을 언급하지 않습니다.**
+
+`PIPA`, `Korea`, `Korean`, `South Korea`, `Republic of Korea`, `Personal Information Protection Act`, `개인정보보호`, `GDPR` 등 관련 키워드 8종을 세 문서(AI RMF 1.0, CSF 2.0, SP 800-207) 전체에서 검색한 결과 모두 0건이었습니다. 세 문서 모두 미국 NIST의 프레임워크로, 개인정보 보호와 관련해선 NIST Privacy Framework만을 참조하고 있을 뿐 특정 국가의 법률을 직접 언급하고 있지는 않습니다.

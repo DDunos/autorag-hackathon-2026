@@ -310,3 +310,18 @@ PR 코드 (`AutoRAG-pr\`, 브랜치 `feat/embedding-device-status`, 커밋 13d41
 - **Jev 의존**: Anthropic만 로그인하면 `decision-model-unavailable`로 검색 자체가 거부됨. sLLM 폴백도 기본값이 OpenRouter라 같이 실패. 로그인한 provider로 자동 폴백하는 개선 여지
 - **`--json` 출력**: 스트리밍 progress 줄이 글자 단위로 중복 출력되고 preliminary/revision/최종 객체가 섞여 있어 한 번에 파싱이 안 됨
 - 정확도는 이 정도 규모(문서 2개, 깨끗한 PDF)에서는 변별력이 없음. HWP, 스캔본, 표가 많은 문서, 문서 수십 개로 늘려야 약점이 보일 것
+
+### 시연 리허설 (2026-12-09 밤)
+
+- 시연 순서는 `DEMO.md`. 결과 원문 `engines\bench\demo-rehearsal\`
+- DashScope 키 교체(12-09). 새 키는 사용자 환경변수에만 있음. baseUrl `dashscope-intl`로 그대로 동작. `tools\qwen.ps1`은 이제 사용자 환경변수 키를 우선 사용
+- API: CSF RS 질문 정답 71초, 800-207 배치 모델 정답 59초, PIPA(문서에 없음) 정확히 없다고 답함 119초
+- 로컬 Qwen4 (Colab L4, 런타임 이름 `qwen4`, 사용자가 말할 때까지 끄지 않음): `tools\qwen4.ps1` + `.tools\config.local-qwen4.json`. RS 질문 정답 120초(영어/중국어 조각 섞임), 800-207 질문 정답 114초(깔끔)
+- PDF 3개 새 색인(GPU 빌드) 263.7초. 무대에서 라이브 refresh는 하지 않음
+- 노트북 `colab\AutoRag_Qwen4_L4.ipynb` (Colab 웹에서 같은 설정 재현)
+
+### 인수인계 (2026-12-24)
+
+- 이 PC에서 더 작업하지 못해 `HANDOFF.md`에 이어가기 프롬프트와 남은 일을 정리함
+- `AutoRAG-pr`의 브랜치 5개는 `pr/patches/`에 패치로 저장. 이슈와 PR은 아직 안 올림
+- 커밋에 AI 공동 작성자 줄을 넣지 않는다 (사용자 요청). 위의 커밋 꼬리말 메모보다 이 줄이 우선

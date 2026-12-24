@@ -1,0 +1,200 @@
+From 2e934b61d56e5af5a0c7c149cb4d99c39a882bd1 Mon Sep 17 00:00:00 2001
+From: DDunos <jijo0718@gmail.com>
+Date: Mon, 7 Dec 2026 09:43:13 +0900
+Subject: [PATCH] feat(status): show which retrievers the workspace searches
+ with
+
+autorag status now carries a retrieval field: the tier (full,
+sparse+bm25, or bm25-only), whether dense, sparse, and BM25 are on, and
+whether the hardware probe or the config chose the mix. When the probe
+chose it, the reason is included, so a user can tell that dense
+embedding is off and why without reading the source.
+
+The human output prints one retrieval line; --json serializes the field.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Signed-off-by: DDunos <jijo0718@gmail.com>
+---
+ docs/reference/cli.md   |  4 +++-
+ src/agent/agent.ts      | 28 ++++++++++++++++++++++++++++
+ src/cli/output.ts       | 11 ++++++++++-
+ src/index.ts            |  1 +
+ test/cli/output.test.ts | 37 +++++++++++++++++++++++++++++++++++++
+ 5 files changed, 79 insertions(+), 2 deletions(-)
+
+diff --git a/docs/reference/cli.md b/docs/reference/cli.md
+index 203f1eb..86c5385 100644
+--- a/docs/reference/cli.md
++++ b/docs/reference/cli.md
+@@ -138,7 +138,9 @@ autorag refresh --method minsync,parsed --force
+ autorag status
+ ```
+ 
+-Path-opaque snapshot of corpus staleness and the cached last-refresh outcome. Model-free; never emits filesystem paths. With `--json` it serializes the `AutoRAGRefreshStatus` object (`state`, `inFlight`, `stale`, `counts`, `components`, `diagnostics`, optional `progress`, `lastError`).
++Path-opaque snapshot of corpus staleness and the cached last-refresh outcome. Model-free; never emits filesystem paths. With `--json` it serializes the `AutoRAGRefreshStatus` object (`state`, `inFlight`, `stale`, `counts`, `components`, `diagnostics`, `retrieval`, optional `progress`, `lastError`).
++
++`retrieval` says which retrievers this workspace indexes and searches with: `tier` (`full`, `sparse+bm25`, or `bm25-only`), `dense`, `sparse`, `bm25`, and `auto`. When the hardware probe picked the tier (`auto: true`), `reason` says why, for example that no CUDA GPU met the dense threshold. `dense: false` means search matches learned sparse terms and keywords, not dense meaning vectors; set `minSync.embedder` to choose a dense embedder yourself ([embedding backends](../indexing/embedding-backends.md)).
+ 
+ Exit codes: `0` success, `2` config error, `1` runtime error.
+ 
+diff --git a/src/agent/agent.ts b/src/agent/agent.ts
+index e83288a..b8dca0f 100644
+--- a/src/agent/agent.ts
++++ b/src/agent/agent.ts
+@@ -67,6 +67,7 @@ import { resolveMinSyncBinary } from "../minsync/binary.ts";
+ import { type MinSyncChannelEntry, retrieveMinSyncChannelUnion } from "../minsync/channel-union.ts";
+ import { MinSyncRequiredError, minSyncBinaryMissingError } from "../minsync/errors.ts";
+ import {
++	evaluateMinSyncHardwareTier,
+ 	isBm25Enabled,
+ 	isBm25OnlyConfig,
+ 	isSparseDisabled,
+@@ -673,6 +674,21 @@ export interface AutoRAGRefreshStatus {
+ 	};
+ 	/** Path-free failure summary of the last refresh, if it failed. */
+ 	readonly lastError?: string;
++	/** Which retrievers this workspace indexes and searches with, and why. */
++	readonly retrieval?: AutoRAGRetrievalMode;
++}
++
++/**
++ * The retriever mix in effect. `dense` off means search matches learned sparse terms and keywords, not meaning
++ * vectors; `reason` is set when the hardware probe picked the mix rather than the config.
++ */
++export interface AutoRAGRetrievalMode {
++	readonly tier: "full" | "sparse+bm25" | "bm25-only";
++	readonly dense: boolean;
++	readonly sparse: boolean;
++	readonly bm25: boolean;
++	readonly auto: boolean;
++	readonly reason?: string;
+ }
+ 
+ export interface AutoRAGWatchRefreshOptions {
+@@ -1133,6 +1149,7 @@ export class AutoRAGAgent {
+ 	/** BM25 channel of the fast-answer baseline; absent when BM25 is disabled or already the primary channel. */
+ 	private readonly minSyncBm25Method: MinSyncVectorMethod | undefined;
+ 	private readonly minSyncEmbedderConfig: MinSyncEmbedderConfig | undefined;
++	private readonly retrievalMode: AutoRAGRetrievalMode;
+ 	private readonly minSyncBinaryPath: string | undefined;
+ 	private readonly everythingClient: EverythingClient | undefined;
+ 	private readonly fsearchClient: FSearchClient | undefined;
+@@ -1360,6 +1377,16 @@ export class AutoRAGAgent {
+ 		const sparseOnly = isSparseOnlyEmbedder(resolvedMinSyncPlan.embedder) && !bm25Only;
+ 		const sparseOff = isSparseDisabled(resolvedMinSyncPlan.sparse);
+ 		const bm25On = isBm25Enabled(options.minSync?.bm25);
++		this.retrievalMode = {
++			tier: resolvedMinSyncPlan.tier,
++			dense: resolvedMinSyncPlan.tier === "full",
++			sparse: resolvedMinSyncPlan.tier !== "bm25-only" && !sparseOff,
++			bm25: bm25Only || bm25On,
++			auto: resolvedMinSyncPlan.autoApplied,
++			...(resolvedMinSyncPlan.autoApplied
++				? { reason: evaluateMinSyncHardwareTier(resolvedMinSyncPlan.hardware).reason }
++				: {}),
++		};
+ 		// Primary channel adapts to the active tier: `vector` (full), `sparse` (sparse+bm25), or `bm25` (bm25-only).
+ 		this.minSyncMethod = new MinSyncVectorMethod(minSyncDefaults);
+ 		this.minSyncSparseMethod =
+@@ -4821,6 +4848,7 @@ export class AutoRAGAgent {
+ 			lastError:
+ 				this.refreshState.lastError ??
+ 				(persistedProgress?.state === "failed" ? persistedProgress.error : undefined),
++			retrieval: this.retrievalMode,
+ 		};
+ 	}
+ 
+diff --git a/src/cli/output.ts b/src/cli/output.ts
+index 4371de4..3ad2f29 100644
+--- a/src/cli/output.ts
++++ b/src/cli/output.ts
+@@ -1,4 +1,4 @@
+-import type { AutoRAGRefreshResult, AutoRAGRefreshStatus } from "../agent/agent.ts";
++import type { AutoRAGRefreshResult, AutoRAGRefreshStatus, AutoRAGRetrievalMode } from "../agent/agent.ts";
+ import type { Revision } from "../agent/answer-revision.ts";
+ import { DecisionModelUnavailableError } from "../agent/decision-model-check.ts";
+ import type { SearchDocumentsResponse } from "../agent/search-documents.ts";
+@@ -137,6 +137,14 @@ export function renderRefresh(result: AutoRAGRefreshResult, opts: RenderOptions)
+ 	return renderRefreshHuman(result, opts.debug ?? false);
+ }
+ 
++/** One line: the tier, each retriever on or off, and the hardware reason when the tier was picked automatically. */
++export function describeRetrievalMode(mode: AutoRAGRetrievalMode): string {
++	const flag = (on: boolean) => (on ? "on" : "off");
++	const parts = `dense=${flag(mode.dense)} sparse=${flag(mode.sparse)} bm25=${flag(mode.bm25)}`;
++	const why = mode.auto ? (mode.reason === undefined ? "auto" : `auto: ${mode.reason}`) : "configured";
++	return `${mode.tier} (${parts}; ${why})`;
++}
++
+ function renderStatusHuman(status: AutoRAGRefreshStatus, debug: boolean): string {
+ 	const lines: string[] = [];
+ 	lines.push(`status: ${status.state}`);
+@@ -169,6 +177,7 @@ function renderStatusHuman(status: AutoRAGRefreshStatus, debug: boolean): string
+ 	if (comps.everything) compParts.push(`everything=${comps.everything}`);
+ 	if (comps.fsearch) compParts.push(`fsearch=${comps.fsearch}`);
+ 	if (compParts.length > 0) lines.push(`  components: ${compParts.join(" ")}`);
++	if (status.retrieval) lines.push(`  retrieval: ${describeRetrievalMode(status.retrieval)}`);
+ 	if (status.lastError) lines.push(`  lastError: ${status.lastError}`);
+ 	if (debug || status.diagnostics.length > 0) {
+ 		for (const d of status.diagnostics) {
+diff --git a/src/index.ts b/src/index.ts
+index 4ecd9f5..cac7296 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -6,6 +6,7 @@ export {
+ 	type AutoRAGRefreshProgress,
+ 	type AutoRAGRefreshResult,
+ 	type AutoRAGRefreshStatus,
++	type AutoRAGRetrievalMode,
+ 	type AutoRAGWatchRefreshHandle,
+ 	type AutoRAGWatchRefreshOptions,
+ 	type AutoRefreshOptions,
+diff --git a/test/cli/output.test.ts b/test/cli/output.test.ts
+index 7167021..e474f4e 100644
+--- a/test/cli/output.test.ts
++++ b/test/cli/output.test.ts
+@@ -248,4 +248,41 @@ describe("renderStatus", () => {
+ 		expect(output).toContain("minsync: synced=2 filesSkipped=1");
+ 		expect(JSON.parse(renderStatus(status, { json: true })).progress.minsync.filesSkipped).toBe(1);
+ 	});
++
++	it("says which retrievers are on and why dense is off", () => {
++		const status: AutoRAGRefreshStatus = {
++			state: "success",
++			inFlight: false,
++			stale: false,
++			diagnostics: [],
++			components: {},
++			retrieval: {
++				tier: "sparse+bm25",
++				dense: false,
++				sparse: true,
++				bm25: true,
++				auto: true,
++				reason: "No >= 8 GB CUDA GPU",
++			},
++		};
++
++		const output = renderStatus(status, { json: false });
++		expect(output).toContain("retrieval: sparse+bm25 (dense=off sparse=on bm25=on; auto: No >= 8 GB CUDA GPU)");
++		expect(JSON.parse(renderStatus(status, { json: true })).retrieval.dense).toBe(false);
++	});
++
++	it("marks a retriever mix the config chose", () => {
++		const status: AutoRAGRefreshStatus = {
++			state: "success",
++			inFlight: false,
++			stale: false,
++			diagnostics: [],
++			components: {},
++			retrieval: { tier: "full", dense: true, sparse: true, bm25: true, auto: false },
++		};
++
++		expect(renderStatus(status, { json: false })).toContain(
++			"retrieval: full (dense=on sparse=on bm25=on; configured)",
++		);
++	});
+ });
+-- 
+2.56.1.windows.1
+

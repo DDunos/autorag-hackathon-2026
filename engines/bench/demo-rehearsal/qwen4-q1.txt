@@ -1,0 +1,22 @@
+Reviewing the query.
+**NIST CSF 2.0의 Respond(RS) 기능에는 4개 카테고리가 속합니다.**
+
+| 카테고리 이름 | 식별자 |
+| --- | --- |
+| Incident Management (인cident 관리) | **RS.MA** |
+| Incident Analysis (인cident 분석) | **RS.AN** |
+| Incident Response Reporting and Communication (인cident 대응 보고 및 소통) | **RS.CO** |
+| Incident Mitigation (인cident 완화) | **RS.MI** |
+
+- **RS.MA — Incident Management**: 감지된 사이버 인시던트의 대응을 관리 (인cident 대응 계획 실행, 보고 triage 및 검증, 분류·우선순위화, 에스컬레이션, 복구 개시 기준 적용) [1]
+- **RS.AN — Incident Analysis**: 효과적인 대응과 포렌식·복구를支援하기 위한 조사 수행 (분석 및 근본 원인 파악, 데이터·메타데이터 수집, 인시던트 규모 추정 등) [1]
+- **RS.CO — Incident Response Reporting and Communication**: 내부·외부 이해관계자와의 대응 활동 조정 및 통보 [1]
+- **RS.MI — Incident Mitigation**: 인시던트의 확산 방지 및 영향 완화 (containment, eradication) [1]
+
+이 4개 카테고리는 CSF 2.0 Core의 Table 1에 명시되어 있으며 [1], RESPOND 기능의 포커스는 "감지된 사이버 인시던트에 대한 조치 실행"으로, 인시던트의 영향 통제를支援합니다[1].
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 554-570, page 27, section "Appendix A. CSF Core"
+   location: lines 572-588, page 27, section "Appendix A. CSF Core"
+   location: lines 141-151, page 9, section "2. Introduction to the CSF Core"
+   RS.MA — Incident Management**: 감지된 사이버 인시던트의 대응을 관리 (인cident 대응 계획 실행, 보고 triage 및 검증, 분류·우선순위화, 에스컬레이션, 복구 개시 기준 적용)

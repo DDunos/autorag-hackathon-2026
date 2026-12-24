@@ -1,0 +1,45 @@
+{
+  "searchPaths": [
+    "<repo>\\docs"
+  ],
+  "workspacePath": "<repo>",
+  "memoryPath": "<home>\\.autorag\\memory.json",
+  "languages": [
+    "ko",
+    "en"
+  ],
+  "minSync": {
+    "enabled": true,
+    "autoInstall": true
+  },
+  "jikji": {},
+  "dupey": {
+    "enabled": true
+  },
+  "excludeExactDuplicates": true,
+  "jev": {
+    "backend": "sllm",
+    "sllm": {
+      "model": {
+        "provider": "dashscope",
+        "id": "qwen3.8-flash",
+        "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        "apiKeyEnv": "DASHSCOPE_API_KEY"
+      }
+    }
+  },
+  "queryDecomposition": {
+    "model": {
+      "provider": "dashscope",
+      "id": "qwen3.8-flash",
+      "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "apiKeyEnv": "DASHSCOPE_API_KEY"
+    }
+  },
+  "model": {
+    "provider": "dashscope",
+    "id": "qwen3.7-plus",
+    "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "apiKeyEnv": "DASHSCOPE_API_KEY"
+  }
+}

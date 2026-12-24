@@ -1,0 +1,51 @@
+{
+  "searchPaths": [
+    "<repo>\\docs"
+  ],
+  "workspacePath": "<repo>",
+  "memoryPath": "<home>\\.autorag\\memory.json",
+  "languages": [
+    "ko",
+    "en"
+  ],
+  "minSync": {
+    "enabled": true,
+    "autoInstall": true
+  },
+  "jikji": {},
+  "dupey": {
+    "enabled": true
+  },
+  "excludeExactDuplicates": true,
+  "jev": {
+    "backend": "sllm",
+    "sllm": {
+      "model": {
+        "provider": "colab-ollama",
+        "id": "qwen4",
+        "baseUrl": "https://<tunnel>.trycloudflare.com/v1",
+        "apiKeyEnv": "COLAB_OLLAMA_API_KEY",
+        "contextWindow": 32768,
+        "maxTokens": 4096
+      }
+    }
+  },
+  "queryDecomposition": {
+    "model": {
+      "provider": "colab-ollama",
+      "id": "qwen4",
+      "baseUrl": "https://<tunnel>.trycloudflare.com/v1",
+      "apiKeyEnv": "COLAB_OLLAMA_API_KEY",
+      "contextWindow": 32768,
+      "maxTokens": 4096
+    }
+  },
+  "model": {
+    "provider": "colab-ollama",
+    "id": "qwen4",
+    "baseUrl": "https://<tunnel>.trycloudflare.com/v1",
+    "apiKeyEnv": "COLAB_OLLAMA_API_KEY",
+    "contextWindow": 32768,
+    "maxTokens": 4096
+  }
+}

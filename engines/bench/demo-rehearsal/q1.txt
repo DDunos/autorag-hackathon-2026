@@ -1,0 +1,20 @@
+Reviewing the query.
+**NIST CSF 2.0의 Respond(RS) 기능에는 4개의 카테고리가 속해 있습니다.**
+
+| 카테고리 이름 | 식별자 |
+|---|---|
+| Incident Management | **RS.MA** |
+| Incident Analysis | **RS.AN** |
+| Incident Response Reporting and Communication | **RS.CO** |
+| Incident Mitigation | **RS.MI** |
+
+각 카테고리의 핵심 내용은 다음과 같습니다 [1][1]:
+- **RS.MA (Incident Management)**: 탐지된 사이버보안 사고에 대한 대응을 관리
+- **RS.AN (Incident Analysis)**: 효과적인 대응과 포렌식·복구 활동을 지원하기 위한 조사 수행
+- **RS.CO (Incident Response Reporting and Communication)**: 법규·정책에 따라 내부·외부 이해관계자와의 대응 활동 조정
+- **RS.MI (Incident Mitigation)**: 사고의 확산을 방지하고 영향을 완화하는 활동 수행
+1. NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   source: C:\Users\SSAFY\Desktop\autorag\docs\NIST.CSWP.29_Cybersecurity-Framework-2.0.pdf
+   location: lines 554-570, page 27, section "Appendix A. CSF Core"
+   location: lines 141-151, page 9, section "2. Introduction to the CSF Core"
+   각 카테고리의 핵심 내용은 다음과 같습니다

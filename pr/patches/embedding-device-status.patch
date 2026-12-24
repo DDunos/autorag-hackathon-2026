@@ -1,0 +1,510 @@
+From 13d41aa823e40e50c21a23285d517670c5251c61 Mon Sep 17 00:00:00 2001
+From: DDunos <jijo0718@gmail.com>
+Date: Mon, 7 Dec 2026 07:05:49 +0900
+Subject: [PATCH] feat(embedding): show the embedding device and flag an idle
+ CUDA GPU
+
+The MinSync daemon already reports its device and build features on
+/health, but AutoRAG dropped them, so a slow CPU-only refresh on a
+machine with an NVIDIA GPU looked the same as any other run.
+
+- Carry device and build features through the daemon probe and
+  embedder health.
+- Show the device in `autorag setup` (text and --json), the TUI
+  footer, and `/embedding status`.
+- Add an `embedding-cpu-only` info diagnostic to `autorag status`
+  when the daemon runs on the CPU while nvidia-smi lists a CUDA GPU.
+- Add docs/indexing/gpu-acceleration.md: how to check the device,
+  why the GPU sits idle with released binaries, how to use a CUDA
+  build today, and a measured CPU vs CUDA refresh comparison.
+
+No change to the embedding backend, the installer, or dependencies.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Signed-off-by: DDunos <jijo0718@gmail.com>
+---
+ docs/indexing/gpu-acceleration.md     | 65 +++++++++++++++++++++++++++
+ src/agent/agent.ts                    | 18 +++++++-
+ src/agent/embedding-controls.ts       | 10 +++--
+ src/agent/search-documents.ts         |  3 +-
+ src/cli/commands/setup.ts             |  2 +-
+ src/cli/setup.ts                      | 12 +++++
+ src/embedding/daemon.ts               | 15 +++++++
+ src/embedding/device.ts               | 43 ++++++++++++++++++
+ src/embedding/embedder.ts             |  4 ++
+ src/embedding/managed.ts              | 10 ++++-
+ test/agent/embedding-controls.test.ts |  3 +-
+ test/embedding/daemon.test.ts         | 15 +++++++
+ test/embedding/device.test.ts         | 53 ++++++++++++++++++++++
+ 13 files changed, 245 insertions(+), 8 deletions(-)
+ create mode 100644 docs/indexing/gpu-acceleration.md
+ create mode 100644 src/embedding/device.ts
+ create mode 100644 test/embedding/device.test.ts
+
+diff --git a/docs/indexing/gpu-acceleration.md b/docs/indexing/gpu-acceleration.md
+new file mode 100644
+index 0000000..97c3f55
+--- /dev/null
++++ b/docs/indexing/gpu-acceleration.md
+@@ -0,0 +1,65 @@
++---
++title: "GPU acceleration for indexing"
++description: "Check whether embeddings run on the CPU or a GPU, and use an NVIDIA GPU for MinSync indexing today."
++---
++
++# GPU acceleration for indexing
++
++Indexing time is mostly embedding time: MinSync runs the dense model (`Qwen/Qwen3-Embedding-0.6B`) and the SPLADE model (`nlpai-lab/KURE-Sparse-nano`) over every chunk. Where those models run decides how long `autorag refresh` takes.
++
++## Which device am I on?
++
++The local embedding daemon reports its device and build features on `GET /health`, and AutoRAG shows them:
++
++- `autorag setup` prints `embedding: daemon (minsync/<model>, 1024d, cpu)`; `--json` carries `embedding.device` and `embedding.buildFeatures`.
++- The TUI footer reads `embedding: daemon ● up (cpu)` or `(cuda:0)`, and `/embedding status` adds the build features.
++- `autorag status` adds an `embedding-cpu-only` diagnostic when the daemon runs on the CPU while `nvidia-smi` lists a CUDA GPU.
++
++A remote endpoint (`minSync.embedder.baseUrl`) does not report a device; its speed is the server's business.
++
++## Why the GPU sits idle
++
++The MinSync binaries on the GitHub release page, and the ones AutoRAG auto-installs, are built without the `cuda` cargo feature. They run on the CPU even when an NVIDIA GPU is present (Apple Silicon uses Metal). GPU builds in released binaries are tracked upstream in [NomaDamas/MinSync#111](https://github.com/NomaDamas/MinSync/issues/111).
++
++The hardware tiering in `src/minsync/hardware.ts` uses `nvidia-smi` only to decide which retrievers to turn on (dense needs a CUDA GPU with at least 8 GB VRAM); it does not make MinSync use that GPU.
++
++## Use an NVIDIA GPU today
++
++### Option 1: a CUDA build of MinSync on PATH
++
++AutoRAG prefers a `minsync` on `PATH` over the workspace copy (`<workspace>/.autorag/bin`), so a CUDA build placed there is used without any config change. It must be at least the version AutoRAG requires (`MINSYNC_MIN_VERSION` in `src/minsync/version.ts`).
++
++Requirements: an NVIDIA driver, the CUDA Toolkit (12.x), Rust, `protoc`, and on Windows the Visual Studio C++ Build Tools (run from a "x64 Native Tools" prompt).
++
++```bash
++cargo install minsync --version <MINSYNC_MIN_VERSION or newer> --locked --features cuda --root ~/minsync-cuda
++export PATH="$HOME/minsync-cuda/bin:$PATH"
++```
++
++```powershell
++cargo install minsync --version <MINSYNC_MIN_VERSION or newer> --locked --features cuda --root $HOME\minsync-cuda
++$env:Path = "$HOME\minsync-cuda\bin;" + $env:Path
++```
++
++The CUDA build picks `cuda:0` on its own. Stop a running CPU daemon first (`/embedding off` in the TUI) so the next one starts from the new binary, then check the device as above.
++
++### Option 2: a GPU embedding server
++
++Point `minSync.embedder` at any OpenAI- or TEI-compatible server that runs the same model on a GPU (see [Embedding backends](embedding-backends.md)). Keep `dimension` at 1024 if you want to reuse an existing index.
++
++## Measured speed-up
++
++One machine, one corpus; treat it as an order of magnitude, not a guarantee.
++
++- Machine: Windows 11, Intel i7-13700H (14 cores), 32 GB RAM, NVIDIA RTX 4050 Laptop (6 GB VRAM).
++- Corpus: this repository's `docs/` folder (68 files), cold index in a fresh workspace each run.
++- Command: `autorag init --search-paths docs` then `autorag refresh`, wall-clock time of `refresh`.
++- Tier: `sparse+bm25` (SPLADE + BM25), which is what the hardware check picks for a 6 GB GPU.
++- Both binaries built from the same crate: `cargo install minsync --version 0.7.10 --locked`, with and without `--features cuda`.
++
++| MinSync 0.7.10 build | device | run 1 | run 2 | run 3 | median |
++| --- | --- | --- | --- | --- | --- |
++| default | `cpu` | 739.5 s | 616.0 s | 601.0 s | 616.0 s |
++| `--features cuda` | `cuda:0` | 59.8 s | 58.5 s | 58.4 s | 58.5 s |
++
++The CUDA build finished the same refresh about 10.5 times faster. The dense tier was not measured here.
+diff --git a/src/agent/agent.ts b/src/agent/agent.ts
+index e83288a..6a79740 100644
+--- a/src/agent/agent.ts
++++ b/src/agent/agent.ts
+@@ -24,6 +24,7 @@ import {
+ 	scanWithDupey,
+ 	selectExactDuplicateExclusions,
+ } from "../dupey/index.ts";
++import { type EmbeddingGpu, findIdleCudaGpu, idleCudaGpuMessage } from "../embedding/device.ts";
+ import {
+ 	createEmbedderFromConfig,
+ 	type Embedder,
+@@ -1133,6 +1134,7 @@ export class AutoRAGAgent {
+ 	/** BM25 channel of the fast-answer baseline; absent when BM25 is disabled or already the primary channel. */
+ 	private readonly minSyncBm25Method: MinSyncVectorMethod | undefined;
+ 	private readonly minSyncEmbedderConfig: MinSyncEmbedderConfig | undefined;
++	private readonly minSyncCudaGpus: readonly EmbeddingGpu[];
+ 	private readonly minSyncBinaryPath: string | undefined;
+ 	private readonly everythingClient: EverythingClient | undefined;
+ 	private readonly fsearchClient: FSearchClient | undefined;
+@@ -1420,6 +1422,7 @@ export class AutoRAGAgent {
+ 			this.rankingRun?.tool({ surface: tool, query, results }),
+ 		);
+ 		this.minSyncEmbedderConfig = resolvedMinSyncPlan.embedder;
++		this.minSyncCudaGpus = resolvedMinSyncPlan.hardware.cudaGpus;
+ 		this.minSyncBinaryPath = options.minSync?.binaryPath;
+ 		this.embedder =
+ 			options.embedder ??
+@@ -4693,7 +4696,20 @@ export class AutoRAGAgent {
+ 		// A sparse-only index asked for no dense embedder; nothing is missing.
+ 		if (isSparseOnlyEmbedder(this.minSyncEmbedderConfig)) return [];
+ 		const health = await this.embedder.health().catch(() => undefined);
+-		if (health === undefined || health.alive) return [];
++		if (health === undefined) return [];
++		if (health.alive) {
++			const idleGpu = findIdleCudaGpu(health, this.minSyncCudaGpus);
++			if (idleGpu === undefined) return [];
++			return [
++				{
++					code: "embedding-cpu-only",
++					severity: "info",
++					message: idleCudaGpuMessage(idleGpu),
++					source: "embedding",
++					reason: idleGpu.device,
++				},
++			];
++		}
+ 		return [
+ 			{
+ 				code: "embedding-unavailable",
+diff --git a/src/agent/embedding-controls.ts b/src/agent/embedding-controls.ts
+index 65bd455..646f055 100644
+--- a/src/agent/embedding-controls.ts
++++ b/src/agent/embedding-controls.ts
+@@ -1,5 +1,6 @@
+ import type { ExtensionAPI, ExtensionContext, ExtensionFactory } from "@earendil-works/pi-coding-agent";
+ import { ensureInlDaemon, probeInlDaemon, stopInlDaemon } from "../embedding/daemon.ts";
++import { describeEmbeddingDevice } from "../embedding/device.ts";
+ import type { EmbedderHealth, ManagedEmbedder } from "../embedding/embedder.ts";
+ 
+ interface SessionFooter {
+@@ -15,8 +16,10 @@ const EMBEDDING_ACTIONS = ["on", "off", "toggle", "status"] as const;
+ type EmbeddingAction = (typeof EMBEDDING_ACTIONS)[number];
+ 
+ function describeHealth(health: EmbedderHealth): string {
+-	if (health.alive)
+-		return `Embedding backend: ${health.backend}${health.detail === undefined ? "" : ` (${health.detail})`}.`;
++	if (health.alive) {
++		const device = describeEmbeddingDevice(health);
++		return `Embedding backend: ${health.backend}${health.detail === undefined ? "" : ` (${health.detail})`}${device === undefined ? "" : `, device ${device}`}.`;
++	}
+ 	return `No embedding backend is alive${health.detail === undefined ? "" : `: ${health.detail}`}. Run /embedding on, or set minSync.embedder to a remote endpoint.`;
+ }
+ 
+@@ -30,7 +33,8 @@ export function embeddingStatusText(health: EmbedderHealth, toggleKey: string =
+ 	if (health.backend === "remote") {
+ 		return health.alive ? "embedding: remote ● up" : `embedding: remote ○ down (${health.detail ?? "no answer"})`;
+ 	}
+-	if (health.backend === "daemon") return "embedding: daemon ● up";
++	if (health.backend === "daemon")
++		return health.device === undefined ? "embedding: daemon ● up" : `embedding: daemon ● up (${health.device})`;
+ 	if (health.backend === "in-process") return "embedding: in-process ●";
+ 	return `embedding: off ○ (/embedding on, or ${toggleKey}, starts inl serve)`;
+ }
+diff --git a/src/agent/search-documents.ts b/src/agent/search-documents.ts
+index abc25b6..cbfc8e0 100644
+--- a/src/agent/search-documents.ts
++++ b/src/agent/search-documents.ts
+@@ -94,7 +94,8 @@ export type SearchDocumentDiagnosticCode =
+ 	| "self-config-unavailable"
+ 	| "self-config-rolled-back"
+ 	| "organize-skill-unavailable"
+-	| "embedding-unavailable";
++	| "embedding-unavailable"
++	| "embedding-cpu-only";
+ 
+ export interface SearchDocumentDiagnostic {
+ 	readonly code: SearchDocumentDiagnosticCode;
+diff --git a/src/cli/commands/setup.ts b/src/cli/commands/setup.ts
+index 93e3541..2599b85 100644
+--- a/src/cli/commands/setup.ts
++++ b/src/cli/commands/setup.ts
+@@ -66,7 +66,7 @@ export function renderSetup(report: SetupReport): string {
+ 		`setup: ${report.mode}`,
+ 		report.embedding.backend === undefined
+ 			? "embedding: blocked"
+-			: `embedding: ${report.embedding.backend} (${report.embedding.provider}/${report.embedding.model}, ${report.embedding.dimension}d)`,
++			: `embedding: ${report.embedding.backend} (${report.embedding.provider}/${report.embedding.model}, ${report.embedding.dimension}d${report.embedding.device === undefined ? "" : `, ${report.embedding.device}`})`,
+ 		...(report.embedding.reason ? [`embedding: ${report.embedding.reason}`] : []),
+ 		...report.datasources.map((d) => `  ${d.name}: ${d.state}${d.reason ? ` (${d.reason})` : ""}`),
+ 		...(report.cloudFolders ?? []).flatMap((folder) => [
+diff --git a/src/cli/setup.ts b/src/cli/setup.ts
+index 44b75b0..1845fa0 100644
+--- a/src/cli/setup.ts
++++ b/src/cli/setup.ts
+@@ -45,6 +45,9 @@ export interface SetupEmbeddingReport {
+ 	readonly provider?: string;
+ 	readonly model?: string;
+ 	readonly dimension?: number;
++	/** Device the local daemon runs on (`cpu`, `cuda:0`), when it reports one. */
++	readonly device?: string;
++	readonly buildFeatures?: readonly string[];
+ 	readonly reason?: string;
+ }
+ export type SetupFileeState = "installed" | "cached" | "path" | "configured" | "skipped" | "failed";
+@@ -86,6 +89,13 @@ export interface SetupDeps {
+ 	readonly cloudProbe?: CloudFileProbe;
+ }
+ 
++function deviceFields(health: EmbedderHealth): Pick<SetupEmbeddingReport, "device" | "buildFeatures"> {
++	return {
++		...(health.device === undefined ? {} : { device: health.device }),
++		...(health.buildFeatures === undefined ? {} : { buildFeatures: health.buildFeatures }),
++	};
++}
++
+ const LOCK_TIMEOUT_MS = 10_000;
+ const LOCK_STALE_MS = 30_000;
+ const REMEDIATION =
+@@ -292,6 +302,7 @@ export async function runSetup(options: {
+ 						provider: identity.provider,
+ 						model: identity.model,
+ 						dimension: identity.dimension,
++						...deviceFields(health),
+ 					};
+ 				} else {
+ 					embedding = {
+@@ -308,6 +319,7 @@ export async function runSetup(options: {
+ 					provider: identity.provider,
+ 					model: identity.model,
+ 					dimension: identity.dimension,
++					...deviceFields(health),
+ 				};
+ 			} else {
+ 				embedding = { reason: safeReason(health.detail ?? "no embedding backend answers") };
+diff --git a/src/embedding/daemon.ts b/src/embedding/daemon.ts
+index e8202d5..7f29b12 100644
+--- a/src/embedding/daemon.ts
++++ b/src/embedding/daemon.ts
+@@ -33,6 +33,10 @@ export interface InlDaemon {
+ 	readonly started: boolean;
+ 	readonly launcher?: DaemonLauncher;
+ 	readonly pid?: number;
++	/** Where the model runs, as `/health` reports it (`cpu`, `cuda:0`, `metal`). Absent on servers that do not say. */
++	readonly device?: string;
++	/** Cargo features the server binary was built with (`/health` `build.features`), e.g. `["cuda"]`. */
++	readonly buildFeatures?: readonly string[];
+ }
+ 
+ export class InlDaemonError extends Error {
+@@ -64,6 +68,14 @@ interface Health {
+ 	readonly dimension?: number;
+ 	readonly instance?: string;
+ 	readonly pid?: number;
++	readonly device?: unknown;
++	readonly build?: { readonly features?: unknown };
++}
++
++function healthBuildFeatures(health: Health): readonly string[] | undefined {
++	const features = health.build?.features;
++	if (!Array.isArray(features)) return undefined;
++	return features.filter((feature): feature is string => typeof feature === "string");
+ }
+ 
+ async function probeStateDir(
+@@ -87,6 +99,7 @@ async function probeStateDir(
+ 		if (typeof health.model_id !== "string" || health.model_id.toLowerCase() !== wantedModel.toLowerCase())
+ 			return undefined;
+ 		if (typeof health.dimension !== "number") return undefined;
++		const buildFeatures = healthBuildFeatures(health);
+ 		return {
+ 			baseUrl,
+ 			kind: wantedKind,
+@@ -95,6 +108,8 @@ async function probeStateDir(
+ 			instance: health.instance ?? instance,
+ 			started: false,
+ 			...(typeof health.pid === "number" ? { pid: health.pid } : {}),
++			...(typeof health.device === "string" && health.device.length > 0 ? { device: health.device } : {}),
++			...(buildFeatures === undefined ? {} : { buildFeatures }),
+ 		};
+ 	} catch {
+ 		return undefined;
+diff --git a/src/embedding/device.ts b/src/embedding/device.ts
+new file mode 100644
+index 0000000..a2160e0
+--- /dev/null
++++ b/src/embedding/device.ts
+@@ -0,0 +1,43 @@
++import type { EmbedderHealth } from "./embedder.ts";
++
++/** A CUDA GPU as `nvidia-smi` lists it; matches `CudaGpuInfo` in `src/minsync/hardware.ts`. */
++export interface EmbeddingGpu {
++	readonly name: string;
++	readonly vramMib: number;
++}
++
++export interface IdleGpuFinding {
++	readonly device: string;
++	readonly buildFeatures: readonly string[];
++	readonly gpu: EmbeddingGpu;
++}
++
++/** `cpu`, or `cpu (build features: mkl)`, or `cuda:0 (build features: cuda)`. Undefined when the daemon did not say. */
++export function describeEmbeddingDevice(health: EmbedderHealth): string | undefined {
++	if (health.device === undefined) return undefined;
++	const features = health.buildFeatures;
++	if (features === undefined) return health.device;
++	return `${health.device} (build features: ${features.length === 0 ? "none" : features.join(", ")})`;
++}
++
++/**
++ * The local embedding daemon runs on the CPU while `nvidia-smi` lists a CUDA GPU. That happens with the released
++ * MinSync binaries, which are built without the `cuda` feature. Only a daemon that reports its device can be
++ * judged; a remote endpoint or a silent daemon yields nothing.
++ */
++export function findIdleCudaGpu(health: EmbedderHealth, gpus: readonly EmbeddingGpu[]): IdleGpuFinding | undefined {
++	if (health.backend !== "daemon" || !health.alive) return undefined;
++	const device = health.device?.toLowerCase();
++	if (device === undefined || !device.startsWith("cpu")) return undefined;
++	const gpu = gpus.reduce<EmbeddingGpu | undefined>(
++		(best, candidate) => (best === undefined || candidate.vramMib > best.vramMib ? candidate : best),
++		undefined,
++	);
++	if (gpu === undefined) return undefined;
++	return { device: health.device ?? "cpu", buildFeatures: health.buildFeatures ?? [], gpu };
++}
++
++export function idleCudaGpuMessage(finding: IdleGpuFinding): string {
++	const features = finding.buildFeatures.length === 0 ? "none" : finding.buildFeatures.join(", ");
++	return `Embeddings run on the CPU (device ${finding.device}, build features: ${features}) although ${finding.gpu.name} (${Math.round(finding.gpu.vramMib / 1024)} GiB) is available, so indexing is slower than it needs to be. The MinSync binary was built without CUDA; see docs/indexing/gpu-acceleration.md to use the GPU.`;
++}
+diff --git a/src/embedding/embedder.ts b/src/embedding/embedder.ts
+index e509be4..b2fae75 100644
+--- a/src/embedding/embedder.ts
++++ b/src/embedding/embedder.ts
+@@ -21,6 +21,10 @@ export interface EmbedderHealth {
+ 	readonly backend: EmbeddingBackend;
+ 	readonly alive: boolean;
+ 	readonly detail?: string;
++	/** Device the local daemon runs the model on (`cpu`, `cuda:0`, ...), when it reports one. */
++	readonly device?: string;
++	/** Build features of the local daemon binary (`cuda`, `mkl`, ...), when it reports them. */
++	readonly buildFeatures?: readonly string[];
+ }
+ 
+ export interface EmbedderEndpoint {
+diff --git a/src/embedding/managed.ts b/src/embedding/managed.ts
+index 06f9653..3b9d1cd 100644
+--- a/src/embedding/managed.ts
++++ b/src/embedding/managed.ts
+@@ -192,7 +192,15 @@ export function createManagedEmbedder(options: ManagedEmbedderOptions): ManagedE
+ 		},
+ 		async health() {
+ 			const found = await probe();
+-			if (found !== undefined) return { backend: "daemon", alive: true, detail: found.baseUrl };
++			if (found !== undefined) {
++				return {
++					backend: "daemon",
++					alive: true,
++					detail: found.baseUrl,
++					...(found.device === undefined ? {} : { device: found.device }),
++					...(found.buildFeatures === undefined ? {} : { buildFeatures: found.buildFeatures }),
++				};
++			}
+ 			if (options.inProcess !== undefined) {
+ 				try {
+ 					await loadInProcess();
+diff --git a/test/agent/embedding-controls.test.ts b/test/agent/embedding-controls.test.ts
+index c386370..45d0383 100644
+--- a/test/agent/embedding-controls.test.ts
++++ b/test/agent/embedding-controls.test.ts
+@@ -18,6 +18,7 @@ describe("embeddingStatusText", () => {
+ 	it("names the backend and whether it answers, and tells the user the key when nothing runs", () => {
+ 		const text = (health: EmbedderHealth) => embeddingStatusText(health);
+ 		expect(text({ backend: "daemon", alive: true })).toBe("embedding: daemon ● up");
++		expect(text({ backend: "daemon", alive: true, device: "cuda:0" })).toBe("embedding: daemon ● up (cuda:0)");
+ 		expect(text({ backend: "in-process", alive: true })).toBe("embedding: in-process ●");
+ 		expect(text({ backend: "remote", alive: true })).toBe("embedding: remote ● up");
+ 		expect(text({ backend: "remote", alive: false, detail: "HTTP 503" })).toBe("embedding: remote ○ down (HTTP 503)");
+@@ -154,7 +155,7 @@ describe("createEmbeddingControls", () => {
+ 			message: expect.stringContaining("Started inl serve"),
+ 			type: "info",
+ 		});
+-		expect(harness.statuses.at(-1)).toBe("embedding: daemon ● up");
++		expect(harness.statuses.at(-1)).toBe("embedding: daemon ● up (cpu)");
+ 
+ 		await harness.press();
+ 		expect(await probeInlDaemon({ home })).toBeUndefined();
+diff --git a/test/embedding/daemon.test.ts b/test/embedding/daemon.test.ts
+index 024107f..1034947 100644
+--- a/test/embedding/daemon.test.ts
++++ b/test/embedding/daemon.test.ts
+@@ -52,6 +52,21 @@ describe("probeInlDaemon", () => {
+ 		expect(found?.baseUrl).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
+ 	});
+ 
++	it("reads the device and build features a MinSync server reports on /health", async () => {
++		await publishRunningServer("cuda-build", { ...defaultHealth, device: "cuda:0", build: { features: ["cuda"] } });
++		const found = await probeInlDaemon({ home });
++		expect(found?.device).toBe("cuda:0");
++		expect(found?.buildFeatures).toEqual(["cuda"]);
++	});
++
++	it("leaves device and build features out when the server does not report them", async () => {
++		await publishRunningServer("old-server", defaultHealth);
++		const found = await probeInlDaemon({ home });
++		expect(found).toBeDefined();
++		expect(found?.device).toBeUndefined();
++		expect(found?.buildFeatures).toBeUndefined();
++	});
++
+ 	it("ignores a stale port file whose server is gone", async () => {
+ 		const dir = join(stateRoot(), "Qwen-Qwen3-Embedding-0.6B-dead");
+ 		mkdirSync(dir, { recursive: true });
+diff --git a/test/embedding/device.test.ts b/test/embedding/device.test.ts
+new file mode 100644
+index 0000000..0a0060f
+--- /dev/null
++++ b/test/embedding/device.test.ts
+@@ -0,0 +1,53 @@
++import { describe, expect, it } from "vitest";
++import { describeEmbeddingDevice, findIdleCudaGpu } from "../../src/embedding/device.ts";
++import type { EmbedderHealth } from "../../src/embedding/embedder.ts";
++
++const cpuDaemon: EmbedderHealth = {
++	backend: "daemon",
++	alive: true,
++	detail: "http://127.0.0.1:1",
++	device: "cpu",
++	buildFeatures: [],
++};
++const laptopGpu = { name: "NVIDIA GeForce RTX 4050 Laptop GPU", vramMib: 6141 };
++
++describe("describeEmbeddingDevice", () => {
++	it("names the device and the build features", () => {
++		expect(describeEmbeddingDevice(cpuDaemon)).toBe("cpu (build features: none)");
++		expect(describeEmbeddingDevice({ ...cpuDaemon, device: "cuda:0", buildFeatures: ["cuda"] })).toBe(
++			"cuda:0 (build features: cuda)",
++		);
++	});
++
++	it("says nothing when the daemon did not report a device", () => {
++		expect(describeEmbeddingDevice({ backend: "daemon", alive: true })).toBeUndefined();
++	});
++});
++
++describe("findIdleCudaGpu", () => {
++	it("flags a CPU daemon on a machine with a CUDA GPU", () => {
++		const finding = findIdleCudaGpu(cpuDaemon, [laptopGpu]);
++		expect(finding?.device).toBe("cpu");
++		expect(finding?.buildFeatures).toEqual([]);
++		expect(finding?.gpu).toEqual(laptopGpu);
++	});
++
++	it("picks the GPU with the most memory", () => {
++		const big = { name: "big", vramMib: 24_000 };
++		expect(findIdleCudaGpu(cpuDaemon, [laptopGpu, big])?.gpu).toEqual(big);
++	});
++
++	it("stays quiet when the daemon already runs on the GPU", () => {
++		expect(findIdleCudaGpu({ ...cpuDaemon, device: "cuda:0", buildFeatures: ["cuda"] }, [laptopGpu])).toBeUndefined();
++	});
++
++	it("stays quiet without a CUDA GPU", () => {
++		expect(findIdleCudaGpu(cpuDaemon, [])).toBeUndefined();
++	});
++
++	it("stays quiet for a remote endpoint, a dead daemon, or a daemon that reports no device", () => {
++		expect(findIdleCudaGpu({ ...cpuDaemon, backend: "remote" }, [laptopGpu])).toBeUndefined();
++		expect(findIdleCudaGpu({ ...cpuDaemon, alive: false }, [laptopGpu])).toBeUndefined();
++		expect(findIdleCudaGpu({ backend: "daemon", alive: true }, [laptopGpu])).toBeUndefined();
++	});
++});
+-- 
+2.56.1.windows.1
+
