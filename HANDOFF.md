@@ -82,7 +82,7 @@ git am --keep-cr ..\pr\patches\embedding-device-status.patch
 - 코드와 설명은 https://github.com/DDunos/universal-autorag
 - 설치는 그 저장소의 `setup.ps1`, 테스트는 `pytest`
 - 색인(`~/.recall/recall.db`)과 설정(`~/.recall/config.toml`)은 PC마다 따로 생긴다. 옛 PC의 색인은 개인 대화라 올리지 않았다. 새 PC에서 `recall index`를 하면 그 PC의 기록으로 새로 만든다
-- 12월 7일에 올린 버전 뒤로 세 가지를 고쳤다 (테스트 58개 통과). 저장소에 들어 있는지는 `src/recall/redact.py`에 `ya29`가 있는지로 확인한다. 없으면 아직 안 올라간 것이다
+- 12월 7일에 올린 버전 뒤로 세 가지를 고쳤다 (테스트 58개 통과). 그 저장소의 `claude/project-thread-qmihit` 브랜치에 있고, main에는 아직 합치지 않았다 (2026-12-24 기준)
   1. Google 로그인 코드와 토큰을 색인 전에 가림 (`redact.py`)
   2. "예전에 어떻게 고쳤지?" 같은 대화체 질문에서도 기억을 넣음 (`textproc.py`)
   3. Claude Code 기록의 태그 잡음 제거 (`sources/base.py`)
